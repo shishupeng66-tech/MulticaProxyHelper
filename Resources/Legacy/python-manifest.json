@@ -1,0 +1,12 @@
+{
+  "aarch64": {
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251217/cpython-3.12.12+20251217-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "341f9fa5d92a019475ac88a90b5a06746245848d3852ed8609751cd2bb8d2b3b",
+    "bytes": 17000329
+  },
+  "x86_64": {
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251217/cpython-3.12.12+20251217-x86_64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "ad40de018063d74bdd77d969d780c98613694efed8f3d9e92f0ec78e1a190042",
+    "bytes": 16865632
+  }
+}

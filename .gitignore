@@ -1,0 +1,33 @@
+# Local build dependencies and generated artifacts
+build/
+.build/
+vendor/
+work/
+outputs/
+*.app/
+*.dmg
+*.zip
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+# Local account, connection, network, credentials and business state
+.env
+.env.*
+!.env.example
+settings.json
+network-settings.json
+desktop.json
+config.json
+auth.json
+hosts.yml
+.multica/
+.codex/
+secrets/
+private/
+*.log
+*.jsonl
+*.db
+*.sqlite*
+*.pem
+*.key
