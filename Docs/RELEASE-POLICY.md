@@ -34,3 +34,5 @@
 ## 资产文件名
 
 发行文档使用 `INSTALL-AND-UPGRADE.txt`（回滚版使用 `INSTALL-AND-ROLLBACK.txt`）及 `CHANGELOG.md`，显示标签可使用中文。这样避免 GitHub 对非 ASCII 文件名的归一化影响校验清单。DMG 的固定文件名不变。源代码标签保持不变，最终发行资产以 Release 中的 SHA256SUMS.txt 为准。
+
+发布草稿时显式绑定已核验的正式 tag_name，并在发布后用固定标签查询接口确认。服务端临时 untagged 标识不是正式版本；不要移动已有 Build 标签来迁就临时标识。
