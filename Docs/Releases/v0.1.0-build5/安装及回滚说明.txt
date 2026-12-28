@@ -1,0 +1,10 @@
+Multica Proxy Helper 0.1.0 build 5 — 历史回滚包，非最新版
+
+此 DMG 是既有 Build 5 原包，没有重编译或重打包。正常升级请使用 Build 6。
+
+回滚只处理 MPH：正常退出 MPH 自身，先本机备份旧 App 与设置，校验本包，再复制到原安装位置。不要同时安装两个副本，不要改本机连接、代理模式或凭据。
+不得为回滚停止、重启或强杀官方 Multica、Daemon 或 Runtime；业务状态未知时暂不启动替换后的 MPH。不得清理 Profile、身份或业务数据。
+
+本包仅 ad-hoc 签名、未 Apple 公证；系统策略阻止时由用户或管理员审核，不关闭保护、不删除隔离标记。
+
+最新推荐测试版：https://github.com/shishupeng66-tech/MulticaProxyHelper/releases/tag/v0.1.0-build6

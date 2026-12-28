@@ -2,7 +2,7 @@
 
 network_runtime.py is a byte-for-byte copy of the previously deployed and task-tested per-app launcher, including its missing-child-process fix. SHA256: 99560c443d6e690e83f322411d06a247074933fa5695c75f3884d985915596ef.
 
-The original installed launcher, launch agent and configuration are not replaced. bridge.py adapts configuration and application installation paths only; launch, discovery, proxy readiness, existing-process refusal and post-launch confirmation use the original functions.
+The original installed launcher, launch agent and configuration are not replaced. Build 6 bridge.py preserves discovery/proxy readiness from the original core and delegates launch to recovery.py. recovery.py adds bounded official-API lifecycle recovery with fail-closed task checks, identity validation, locking and cooldown. The historical core remains unchanged for regression comparison.
 
 A one-time local migration reads only the old launcher's network settings, never its logs or account files. No personal network values are included in the product resources.
 

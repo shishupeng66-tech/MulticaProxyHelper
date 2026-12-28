@@ -61,7 +61,7 @@ enum VerifiedLauncher {
       if let value = env[key] { proxies[key] = try ProxyEndpoint(value) }
     }
     return Policy(proxies: proxies, bypass: (env["no_proxy"] ?? "").split(separator: ",").map(String.init),
-                  source: "已验证的旧版启动核心 · " + (result["source"] as? String ?? "自动识别"), warning: nil)
+                  source: "已验证的代理策略核心 · " + (result["source"] as? String ?? "自动识别"), warning: nil)
   }
   /// One-time local migration; never writes to the old launcher or its configuration.
   static func simplifiedSettings(_ disk: Store) -> Settings {

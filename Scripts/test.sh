@@ -14,3 +14,5 @@ xcrun swiftc -swift-version 5 Sources/Core/*.swift Tests/ProbeControl/main.swift
 ./build/probe-control-tests build/probe-control-results.json
 
 python3 -B Tests/Legacy/test_launcher.py
+
+python3 -B Tests/Legacy/test_recovery.py

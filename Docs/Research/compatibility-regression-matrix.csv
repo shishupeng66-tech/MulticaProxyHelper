@@ -1,0 +1,27 @@
+﻿id,scenario,method,expected_or_finding,status
+R01,Persistent proxy configuration,"Temporary HOME, actual inspected CLI",Unsupported keys rejected,executed
+R02,Daemon dotenv loader,Source scan and isolated CLI reader,No general loader found,executed within stated scope
+R03,Official daemon login entry,"Temporary HOME, stub launchctl",Only PATH and own marker persisted,executed
+R04,Manual job env addition,Refresh sandbox plist with official CLI,Proxy addition removed,executed
+R05,Explicit parent environment,Toy desktop/daemon/runtime,All descendants match,executed
+R06,Clean launcher,Toy app only,No proxy markers anywhere,executed
+R07,MPH-style open env,Toy app only,All descendants match,executed
+R08,Shell open environment,Toy app on current macOS,Inheritance observed; do not generalize,executed
+R09,LSEnvironment scope,Two toy bundles,Only selected bundle affected,executed
+R10,Direct binary launch,Toy binary only,Bundle env ignored,executed
+R11,Busy and unknown tasks,Build 6 fake host,No stop,executed
+R12,Missing schema or health timeout,Build 6 fake host,"Unknown, no stop",executed
+R13,New version or commit,Build 6 fake host,No automatic stop,executed
+R14,Matched future version,Build 6 fake host,Reuse without stop,executed
+R15,Shutdown error,Fake operation,No force or start fallback,executed
+R16,Task after final snapshot,Fake host and own HTTP listener,Race limitation reproduced,counterexample reproduced
+R17,Replacement CLI missing,Fake host,Old idle stop precedes start failure,counterexample reproduced
+R18,Source contract,Pinned release vs pinned main,"15 watched files equal, advisory only",executed
+R19,Real ShipIt upgrade,Disposable macOS VM,Retain signing and actual restart chain,"planned, not run"
+R20,Real sign-in cycle,Disposable macOS VM,Separate desktop and daemon login paths,"planned, not run"
+R21,Updater and MPH overlap,VM interleavings,No competing lifecycle actions,"planned, not run"
+R22,Real old/new agent calls,Dedicated test environment,Successful calls and actual runtime env,not run in this research
+R23,Sleep and proxy changes,Dedicated VM or Mac,Safe recovery or explicit refusal,"planned, not run"
+R24,Intel/macOS versions,Hardware and OS matrix,No extrapolation from current host,"planned, not run"
+R25,Atomic idle-stop contract,Requires upstream API,"Identity bound, busy refusal, safe drain",not available
+R26,Release artifact integrity,Every candidate release,"Signature, architecture, dependency and privacy checks",planned for future candidates

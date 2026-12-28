@@ -160,8 +160,7 @@
     var awaitingProfile = false
     var awaitingServer = false
     var serverOrigin: String?
-    var daemonToken = false
-    var startToken = false
+    var commandWords: [String] = []
     for index in 0..<argc {
       guard i < size else { return nil }
       let start = i
@@ -170,8 +169,11 @@
       let slice = b[start..<i]
       i += 1
       if index == 0 { continue }
-      if index == 1 { daemonToken = slice.elementsEqual("daemon".utf8) }
-      if index == 2 { startToken = slice.elementsEqual("start".utf8) }
+      if !awaitingProfile && !awaitingServer && slice.first != 45 && commandWords.count < 2 {
+        if slice.elementsEqual("daemon".utf8) { commandWords.append("daemon") }
+        else if slice.elementsEqual("start".utf8) { commandWords.append("start") }
+        else { commandWords.append("other") }
+      }
       // Only retain validated server origins; never credentials, paths or query parameters.
       if awaitingServer {
         if !slice.contains(64), !slice.contains(63),
@@ -194,6 +196,13 @@
             String(decoding: value, as: UTF8.self), source: "argument")
         {
           serverOrigin = candidate.origin
+        }
+        continue
+      }
+      if slice.starts(with: Array("--profile=".utf8)) {
+        let value = String(decoding: slice.dropFirst("--profile=".utf8.count), as: UTF8.self)
+        if value.range(of: #"^[A-Za-z0-9._-]+$"#, options: .regularExpression) != nil {
+          args.append(contentsOf: ["--profile", value])
         }
         continue
       }
@@ -253,7 +262,7 @@
       }
     }
     return ProcessArguments(
-      args: args, daemonStart: daemonToken && startToken, serverOrigin: serverOrigin,
+      args: args, daemonStart: commandWords == ["daemon", "start"], serverOrigin: serverOrigin,
       proxy: environmentVisible ? proxy : nil)
   }
   func systemProxy() -> SystemProxy {
@@ -327,11 +336,13 @@
     }
     let daemonPIDs = Set(result.filter { $0.role == .daemon }.map(\.pid))
     var descendants = daemonPIDs
-    for _ in 0..<4 {
+    while true {
+      let previous = descendants
       for p in all where descendants.contains(p.parent) { descendants.insert(p.pid) }
+      if previous == descendants { break }
     }
     let runtimeNames = Set([
-      "codex", "claude", "claude-code", "codebuddy", "gemini", "opencode", "aider", "goose",
+      "codex", "claude", "claude-code", "codebuddy", "gemini", "opencode", "aider", "goose", "hermes",
     ])
     for p in all
     where descendants.contains(p.parent)

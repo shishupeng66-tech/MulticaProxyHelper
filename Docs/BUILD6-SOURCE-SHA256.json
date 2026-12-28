@@ -1,0 +1,17 @@
+{
+  "Sources/macOS/LegacyLauncher.swift": "5e1d11cd49faa66e4a56d41d53c6c7f2262ea7a244b35053d4100f86ea8cfa6f",
+  "Sources/macOS/InstallerUI.swift": "a5c42d358f3e74bf1eb2f9dd2b741236a25af43da9f802f55ee1da011f11110a",
+  "Sources/macOS/Platform.swift": "bcdc04707f0e242667ccdec09708e00be2e76aa83f6477aa6db4503112122e85",
+  "Sources/macOS/Monitor.swift": "0b282856d1faa57f5b5d59c3e6ff225b4d816fd2268dde9651828007e10690aa",
+  "Sources/macOS/main.swift": "8317e322067e4e0f7aa4639b9dcdf120c40a3570d065ff27897d04bcd8c9ecc0",
+  "Sources/macOS/App.swift": "27bc3858707540b92415041b5deaf31b5f613f21026358376f192f4d6ee0b63e",
+  "Sources/Core/Policy.swift": "284170489afc97fb86189f14405cc161bffe149324d8a6b4b104430dbbb14c8e",
+  "Sources/Core/Installer.swift": "981e98bceb663225ea728c0d82837fdb7f282add8f758f425b0ca72a02a0dd1a",
+  "Sources/Core/State.swift": "c487529c86bb5627358bcc378a93ebbc96b2c527e67b7265705dd2534e6f4d9b",
+  "Sources/Core/ProbeControl.swift": "6d00f5fc6e01444fdd9071a852ea93323535feaaca9be513f89ac0078c946482",
+  "Resources/Legacy/recovery.py": "96b8dd5f7590d83ad5fb2c446214fbe1fbbd8df53f6641ed1ad8b2bca6465c7a",
+  "Resources/Legacy/bridge.py": "01d7b0818c8586542fb100bab0adf4ce252ea630dfdc2ed22910afbf41008da8",
+  "Resources/Legacy/PROVENANCE.md": "0c5059a7e18bd5b19c63ec8d32c3b94bc5e19a2ba8027f6fb6b11cbbd5af6a69",
+  "Resources/Legacy/python-manifest.json": "b3fa45b8a41447b729cdae08f492dbe185f122bca02adb1edf5cad48475d5006",
+  "Resources/Legacy/network_runtime.py": "99560c443d6e690e83f322411d06a247074933fa5695c75f3884d985915596ef"
+}

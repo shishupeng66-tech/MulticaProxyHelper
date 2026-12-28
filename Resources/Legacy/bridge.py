@@ -50,10 +50,13 @@ def execute(request):
         env, meta, _ = engine.discover()
         return {'ok': True, 'expected': {k: env[k] for k in engine.KEYS if k in env}, 'source': meta['source']}
     if request['operation'] != 'launch': raise RuntimeError('不支持的操作。')
-    output = io.StringIO()
-    # main() is the verified engine, including existing-process guard and missing-child fix.
-    with contextlib.redirect_stdout(output): engine.main()
-    return {'ok': True}
+    # Build 6 extends lifecycle recovery while retaining verified proxy discovery.
+    path = pathlib.Path(__file__).with_name('recovery.py')
+    spec = importlib.util.spec_from_file_location('mph_recovery', path)
+    recovery = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recovery)
+    env, _, _ = engine.discover()
+    return recovery.launch(recovery.MacHost(request.get('app') or ORIGINAL_APP, engine), env, engine.KEYS)
 
 def main():
     try:

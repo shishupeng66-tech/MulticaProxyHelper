@@ -119,7 +119,7 @@ public struct Launcher {
     }
     if portReady == false { return .blocked("代理不可用，请先恢复代理。") }
     if processes.contains(where: { matchEnvironment($0, p) != .yes }) {
-      return .blocked("已有进程环境不匹配或未知。请先核实任务与维护窗口；本工具不会重启。")
+      return .blocked("已有进程环境不匹配或未知。需通过安全恢复检查；任务状态未知时不会重启。")
     }
     let apps = processes.filter { $0.role == .app }
     let ds = processes.filter { $0.role == .daemon }

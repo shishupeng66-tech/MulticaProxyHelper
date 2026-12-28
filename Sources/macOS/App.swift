@@ -180,15 +180,10 @@
           guard let app = discoverMultica(settings) else {
             throw HelperError.invalid("未找到 Multica。请先安装官方客户端，或在高级设置中选择应用。")
           }
-          if inspect(app, samples()).contains(where: { $0.role == .app }) {
-            // Existing windows come first. No mutation of existing process environments.
-            let result = command("/usr/bin/open", ["-a", app.path], timeout: 5)
-            guard result.code == 0 else { throw HelperError.invalid("暂时无法打开已有窗口，请在 Dock 中打开 Multica。") }
-          } else {
-            if self.disk.loadWarning != nil { throw HelperError.invalid("设置无法读取，请从高级设置修正后再启动；已有 Multica 不受影响。") }
-            _ = try VerifiedLauncher.run("launch", settings: settings, app: app)
-            self.disk.log(.launchConfirmed)
-          }
+          if self.disk.loadWarning != nil { throw HelperError.invalid("设置无法读取，请从高级设置修正后再启动；已有 Multica 不受影响。") }
+          let result = try VerifiedLauncher.run("launch", settings: settings, app: app)
+          if result["recovered"] as? Bool == true { self.disk.log(.daemonReplaced) }
+          self.disk.log(.launchConfirmed)
         } catch {
           failure = error.localizedDescription
           self.disk.log(.launchUnconfirmed)
@@ -222,7 +217,7 @@
     @objc func repair() {
       _ = alert(
         "安全修复建议",
-        "1. 先检查代理软件、端口和设置；必要时手动恢复代理。\n2. 若环境不匹配，已有进程不能热改环境。请先人工确认任务结束并批准维护窗口。\n3. 通过 Multica 自己的正常退出流程维护后再使用启动入口。\n本 MVP 不执行退出、重启、强杀、Daemon 身份重置或任务排空。任务状态未知时不认为可以安全重启。"
+        "1. 先确认本机代理软件已运行、端口可用。\n2. 点击“打开 Multica”会检查环境；确认 Daemon 空闲后，使用官方接口安全停止并恢复代理环境。\n3. 存在任务、活动环境、未知状态或多个实例时会拒绝自动停止，并显示原因。\n每轮仅恢复一次，失败后暂停重复修复。不会强杀、重置身份或修改服务器、账号及业务数据。"
       )
     }
     @objc func diagnostics() {

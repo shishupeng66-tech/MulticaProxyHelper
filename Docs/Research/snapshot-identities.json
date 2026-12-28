@@ -1,0 +1,7 @@
+{
+  "release_commit": "6fa2e2ea96c54985dc159f4447c918b486f2cd1d",
+  "main_commit": "4d65b881050b99e6e29a8132f0005d5e237bec51",
+  "electron": "44.9.3",
+  "electron_updater": "6.8.3",
+  "squirrel_commit": "fffea30e4a339a7f7d69a3391314b72548d209bd"
+}
