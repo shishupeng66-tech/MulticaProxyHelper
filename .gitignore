@@ -2,6 +2,7 @@
 build/
 .build/
 vendor/
+vendor
 work/
 outputs/
 *.app/

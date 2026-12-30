@@ -6,7 +6,7 @@ for name,identifier,installer in [('Multica Proxy Helper','org.multicaproxyhelpe
  if app.exists():shutil.rmtree(app)
  (app/'Contents/MacOS').mkdir(parents=True);(app/'Contents/Resources').mkdir()
  shutil.copy2(root/'build/bin/MulticaProxyHelper',app/'Contents/MacOS/MulticaProxyHelper')
- info={'CFBundleIdentifier':identifier,'CFBundleName':name,'CFBundleDisplayName':name,'CFBundleExecutable':'MulticaProxyHelper','CFBundleVersion':'6','CFBundleShortVersionString':'0.1.0','CFBundlePackageType':'APPL','LSMinimumSystemVersion':'13.0','LSUIElement':not installer,'NSHighResolutionCapable':True,'MPHInstaller':installer,'NSHumanReadableCopyright':'Internal evaluation build. License selection pending.','NSPrincipalClass':'NSApplication'}
+ info={'CFBundleIdentifier':identifier,'CFBundleName':name,'CFBundleDisplayName':name,'CFBundleExecutable':'MulticaProxyHelper','CFBundleVersion':'7','CFBundleShortVersionString':'0.1.0','CFBundlePackageType':'APPL','LSMinimumSystemVersion':'13.0','LSUIElement':not installer,'NSHighResolutionCapable':True,'MPHInstaller':installer,'NSHumanReadableCopyright':'Internal evaluation build. License selection pending.','NSPrincipalClass':'NSApplication'}
  (app/'Contents/Info.plist').write_bytes(plistlib.dumps(info));(app/'Contents/PkgInfo').write_bytes(b'APPL????')
 
 app=root/'build/Multica Proxy Helper.app'

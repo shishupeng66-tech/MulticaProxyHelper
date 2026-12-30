@@ -1,6 +1,6 @@
 """Bounded, profile-scoped recovery. Never signal a daemon or modify its data.
 
-Audited API: Multica 0.18.0 / commit 6fa2e2ea96, health.go.
+Audited daemon identities and health source digests live in compatibility.json.
 /health and /shutdown are separate requests (upstream has no atomic idle-stop).
 Recheck immediately before POST and fail closed on every unknown observation.
 """
@@ -10,11 +10,44 @@ import urllib.request
 COUNTS = ('active_task_count', 'running_task_count', 'resource_wait_task_count',
           'pending_terminal_report_count')
 RUNTIMES = {'codex', 'claude', 'claude-code', 'codebuddy', 'gemini', 'opencode', 'aider', 'goose', 'hermes', 'node', 'python', 'python3'}
+# Historical fixture identity; production approval uses only compatibility.json.
 COMMIT = '6fa2e2ea96c54985dc159f4447c918b486f2cd1d'
 
 
-def refuse(reason):
-    raise RuntimeError(reason + '；未强制停止任何进程。请等待任务结束后再次打开 MPH；若状态仍不可确认，请联系信息科查看诊断。')
+def refuse(reason, hint='请等待任务结束后再次打开 MPH；若状态仍不可确认，请联系信息科查看诊断。'):
+    raise RuntimeError(reason + '；未强制停止任何进程。' + hint)
+
+
+def approved_protocol(version, commit, resource=None, short_commit=False):
+    path = resource or pathlib.Path(__file__).with_name('compatibility.json')
+    try:
+        if path.is_symlink() or path.stat().st_size > 65536:
+            return False
+        data = json.loads(path.read_text())
+        if (not isinstance(data,dict) or type(data.get('schema')) is not int or
+                data['schema'] != 1 or data.get('contract') != 'local-health-post-shutdown-v1'):
+            return False
+        if not isinstance(version,str) or not isinstance(commit,str):
+            return False
+        size = r'[0-9a-f]{10,40}' if short_commit else r'[0-9a-f]{40}'
+        if not re.fullmatch(size,commit):
+            return False
+        entries = data['entries']
+        if not isinstance(entries,list) or not 0 < len(entries) <= 64:
+            return False
+        for entry in entries:
+            if (not isinstance(entry,dict) or not isinstance(entry.get('version'),str) or
+                    not re.fullmatch(r'[A-Za-z0-9.+-]{1,40}',entry['version']) or
+                    not isinstance(entry.get('commit'),str) or
+                    not re.fullmatch(r'[0-9a-f]{40}',entry['commit']) or
+                    not isinstance(entry.get('health_source_sha256'),str) or
+                    not re.fullmatch(r'[0-9a-f]{64}',entry['health_source_sha256'])):
+                return False
+        return any(entry['version'] == version and
+                   (entry['commit'].startswith(commit) if short_commit else entry['commit'] == commit)
+                   for entry in entries)
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
 
 
 def daemon_command(args):
@@ -40,9 +73,11 @@ def idle(h, record):
             or h.get('os') != 'darwin' or h.get('status') != 'running'
             or h.get('launched_by') != 'desktop'):
         refuse('Daemon 身份或启动状态不可确认，禁止自动恢复')
-    if not (h.get('cli_version') == '0.17.4' or
-            (h.get('cli_version') == '0.18.0' and h.get('cli_commit') == COMMIT)):
-        refuse('此 Daemon 版本尚未验证安全恢复接口，禁止自动停止')
+    if not approved_protocol(h.get('cli_version'),h.get('cli_commit')):
+        version = h.get('cli_version')
+        label = version if isinstance(version,str) and re.fullmatch(r'[A-Za-z0-9.+-]{1,40}',version) else '未知'
+        refuse('Daemon '+label+' 的恢复接口尚未审查，禁止自动停止',
+               '请使用已审查该版本接口的 MPH；等待任务结束不会解除版本限制。')
     for key in COUNTS:
         if type(h.get(key)) is not int or h[key] < 0:
             refuse('Daemon 任务计数缺失或不可识别，禁止自动停止')
@@ -185,6 +220,40 @@ class MacHost:
             time.sleep(.25)
         refuse('Multica 未正常退出，停止本轮恢复')
 
+    def preflight_replacement(self, record, env):
+        info_path = self.app/'Contents/Info.plist'
+        raw = info_path.read_bytes()
+        info = plistlib.loads(raw)
+        binary = self.app/'Contents/Resources/app.asar.unpacked/resources/bin/multica'
+        resolved = binary.resolve()
+        if (info.get('CFBundleIdentifier') != 'ai.multica.desktop' or
+                not str(resolved).startswith(str(self.app)+'/Contents/') or
+                not resolved.is_file() or not os.access(resolved,os.X_OK)):
+            refuse('替换用官方 CLI 缺失或路径身份不符，停止前检查未通过')
+        before = resolved.stat()
+        result = subprocess.run([str(binary),'--version'],check=True,text=True,
+                                stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=5)
+        match = re.search(r'^multica ([A-Za-z0-9.+-]+) \(commit: ([0-9a-f]{10,40})[,)]',result.stdout)
+        if not match or not approved_protocol(match[1],match[2],short_commit=True):
+            refuse('待启动的官方 CLI 版本或提交尚未审查，保留现有 Daemon')
+        if info.get('CFBundleShortVersionString') != match[1]:
+            refuse('官方客户端和内置 CLI 版本不一致，可能仍在更新')
+        # Read-only signature verification, never re-sign or alter the official app.
+        subprocess.run(['/usr/bin/codesign','--verify','--strict','--deep',str(self.app)],
+                       check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=8)
+        token = {'binary':str(resolved),'stat':(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns),
+                 'info_sha256':hashlib.sha256(raw).hexdigest(),'version':match[1],'commit':match[2]}
+        self.validate_replacement(token)
+        return token
+
+    def validate_replacement(self, token):
+        binary = pathlib.Path(token['binary'])
+        current = binary.stat()
+        actual = (current.st_dev,current.st_ino,current.st_size,current.st_mtime_ns)
+        info = (self.app/'Contents/Info.plist').read_bytes()
+        if actual != token['stat'] or hashlib.sha256(info).hexdigest() != token['info_sha256']:
+            refuse('官方 App/CLI 在恢复期间被更新，停止本轮恢复')
+
     def mark_attempt(self, record):
         path = self.root/'recovery-state.json'
         now = time.time()
@@ -249,6 +318,7 @@ def launch(host, env, keys):
         if bad or bad_app:
             if len(s['daemons']) != 1: refuse('代理环境不匹配且无法确认 Daemon 任务状态')
             record = s['daemons'][0]
+            replacement = host.preflight_replacement(record,env)
             # Require a stable idle window and recheck at the side-effect boundary.
             for _ in range(3):
                 checked(host,record)
@@ -256,12 +326,14 @@ def launch(host, env, keys):
             host.mark_attempt(record)
             if bad_app:
                 checked(host,record)
+                host.validate_replacement(replacement)
                 host.quit_app()
                 s = host.snapshot()
                 if s['apps']: refuse('Multica 仍在退出，停止本轮恢复')
             else: s = host.snapshot()
             if s['daemons']:
                 checked(host,record)
+                host.validate_replacement(replacement)
                 host.shutdown(record)
                 for _ in range(20):
                     s = host.snapshot()
@@ -271,6 +343,7 @@ def launch(host, env, keys):
                 else: refuse('Daemon 尚未正常退出，停止本轮恢复')
             # Do not open the UI with a half-repaired daemon.
             if host.snapshot()['daemons']: refuse('Daemon 已重新出现，禁止重复启动')
+            host.validate_replacement(replacement)
             host.start_daemon(record,env)
             recovered = True
         host.open_app(env)

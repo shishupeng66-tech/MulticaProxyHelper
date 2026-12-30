@@ -1,0 +1,100 @@
+[
+  {
+    "version": "0.19.0",
+    "commit": "f1decae6d078061f91ef6b96245836139eb16ff7",
+    "path": "server/internal/daemon/health.go",
+    "sha256": "c19ed0ec9929ffd0acfa1c15f1d4748713108584256ec7a92160cd6a7bb6298a",
+    "url": "https://github.com/multica-ai/multica/blob/f1decae6d078061f91ef6b96245836139eb16ff7/server/internal/daemon/health.go"
+  },
+  {
+    "version": "0.19.0",
+    "commit": "f1decae6d078061f91ef6b96245836139eb16ff7",
+    "path": "server/internal/daemon/config.go",
+    "sha256": "f9b0b0aef9c6cb4dd5df67299e2c3da2b0828f06df90062f440a8f9a710816f0",
+    "url": "https://github.com/multica-ai/multica/blob/f1decae6d078061f91ef6b96245836139eb16ff7/server/internal/daemon/config.go"
+  },
+  {
+    "version": "0.19.0",
+    "commit": "f1decae6d078061f91ef6b96245836139eb16ff7",
+    "path": "server/internal/daemon/daemon.go",
+    "sha256": "16f4b14dd7d5c3b1490411eae46b56a13c9dc81ba2a8609e11f3a20ccd32e9eb",
+    "url": "https://github.com/multica-ai/multica/blob/f1decae6d078061f91ef6b96245836139eb16ff7/server/internal/daemon/daemon.go"
+  },
+  {
+    "version": "0.19.0",
+    "commit": "f1decae6d078061f91ef6b96245836139eb16ff7",
+    "path": "server/cmd/multica/cmd_daemon.go",
+    "sha256": "906ff59f807548219ee0d21837064a47593bd10b9192248224cedb17395daddb",
+    "url": "https://github.com/multica-ai/multica/blob/f1decae6d078061f91ef6b96245836139eb16ff7/server/cmd/multica/cmd_daemon.go"
+  },
+  {
+    "version": "0.19.0",
+    "commit": "f1decae6d078061f91ef6b96245836139eb16ff7",
+    "path": "apps/desktop/src/main/daemon-manager.ts",
+    "sha256": "0138e91fc08a4ee05a302f1d92f863fb280aa4429baa36e9fc82e9fb1e5be968",
+    "url": "https://github.com/multica-ai/multica/blob/f1decae6d078061f91ef6b96245836139eb16ff7/apps/desktop/src/main/daemon-manager.ts"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/internal/daemon/health.go",
+    "sha256": "c19ed0ec9929ffd0acfa1c15f1d4748713108584256ec7a92160cd6a7bb6298a",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/internal/daemon/health.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/internal/daemon/config.go",
+    "sha256": "606a041316fba70b2e8f9eb732ca14a0d65ef619fa9053d36e21b973052c35a9",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/internal/daemon/config.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/internal/cli/config.go",
+    "sha256": "0a238c207682eb4bd3009c2f1f998aed84ecf53a2688e5b9902c629860010369",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/internal/cli/config.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/cmd/multica/cmd_config.go",
+    "sha256": "44a8163630e92a1b47f3161638e57442774c28548640eaa621c5a5f21e9474f8",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/cmd/multica/cmd_config.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/cmd/multica/cmd_daemon.go",
+    "sha256": "906ff59f807548219ee0d21837064a47593bd10b9192248224cedb17395daddb",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/cmd/multica/cmd_daemon.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "apps/desktop/src/main/daemon-spawn-env.ts",
+    "sha256": "cbb079f553543841d52eb4bb13d9aae583d8b15382b239ea1df004f2bb7e2af0",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/apps/desktop/src/main/daemon-spawn-env.ts"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "apps/desktop/src/main/daemon-manager.ts",
+    "sha256": "0138e91fc08a4ee05a302f1d92f863fb280aa4429baa36e9fc82e9fb1e5be968",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/apps/desktop/src/main/daemon-manager.ts"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/internal/daemon/daemon.go",
+    "sha256": "d51e413f4b54562675979aee3761e9c9b1f95d84b25cb96de2755f9e23edd1da",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/internal/daemon/daemon.go"
+  },
+  {
+    "version": "0.19.1",
+    "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+    "path": "server/internal/daemon/auto_update.go",
+    "sha256": "5df0d64fe62c979cb6386074b6f108dffa4e45d78b3637a3cfd9cab2266f2b33",
+    "url": "https://github.com/multica-ai/multica/blob/54933bffa71faefa01d14655274a40a8cbb6ca2d/server/internal/daemon/auto_update.go"
+  }
+]

@@ -9,17 +9,17 @@ if stage.exists():shutil.rmtree(stage)
 stage.mkdir()
 app=r/'build/Multica Proxy Helper.app'
 info=plistlib.loads((app/'Contents/Info.plist').read_bytes())
-assert info['CFBundleVersion']=='6'
+assert info['CFBundleVersion']=='7'
 shutil.copytree(app,stage/app.name,symlinks=True)
 (stage/'Applications').symlink_to('/Applications')
 docs=stage/'安装与验收说明';docs.mkdir()
-shutil.copy2(r/'Docs/Build6-install.txt',docs/'安装与回滚说明.txt')
-shutil.copy2(r/'Docs/0.1.0-build6-修复验收.md',docs/'故障定位与验收报告.md')
+shutil.copy2(r/'Docs/Build7-install.txt',docs/'安装与回滚说明.txt')
+shutil.copy2(r/'Docs/0.1.0-build7-兼容验收.md',docs/'故障定位与验收报告.md')
 (stage/'.background').mkdir()
 subprocess.run(['/usr/bin/xcrun','swift',str(r/'Scripts/draw-background.swift'),str(stage/'.background/background.png')],check=True)
-working=r/'build/build6-layout.dmg'
+working=r/'build/build7-layout.dmg'
 if working.exists():working.unlink()
-volume='MPH 0.1.0 Build 6'
+volume='MPH 0.1.0 Build 7'
 subprocess.run(['/usr/bin/hdiutil','create','-volname',volume,'-srcfolder',str(stage),'-format','UDRW',str(working)],check=True,stdout=subprocess.DEVNULL)
 obj=plistlib.loads(subprocess.check_output(['/usr/bin/hdiutil','attach','-nobrowse','-plist',str(working)]))
 entity=next(x for x in obj['system-entities'] if 'mount-point' in x)
@@ -38,7 +38,7 @@ try:
  subprocess.run(['/usr/bin/codesign','--verify','--strict','--deep',str(mount/app.name)],check=True)
 finally:
  subprocess.run(['/usr/bin/hdiutil','detach',device],check=True,stdout=subprocess.DEVNULL)
-dmg=out/'Multica-Proxy-Helper-0.1.0-build6.dmg'
+dmg=out/'Multica-Proxy-Helper-0.1.0-build7.dmg'
 if dmg.exists():dmg.unlink()
 subprocess.run(['/usr/bin/hdiutil','convert',str(working),'-format','UDZO','-imagekey','zlib-level=9','-o',str(dmg)],check=True,stdout=subprocess.DEVNULL)
 subprocess.run(['/usr/bin/hdiutil','verify',str(dmg)],check=True,stdout=subprocess.DEVNULL)

@@ -8,7 +8,7 @@ func label(_ text: String, x: CGFloat, y: CGFloat, font: NSFont, color: NSColor)
  (text as NSString).draw(at:NSPoint(x:x,y:y),withAttributes:[.font:font,.foregroundColor:color])
 }
 label("Multica Proxy Helper", x: 132, y: 382, font: .systemFont(ofSize:28, weight:.semibold), color:NSColor(calibratedWhite:0.15,alpha:1))
-label("0.1.0 build 6  ·  第二台 Mac 测试版", x: 191, y: 353, font:.systemFont(ofSize:14),color:NSColor(calibratedWhite:0.40,alpha:1))
+label("0.1.0 build 7  ·  兼容性测试版", x: 191, y: 353, font:.systemFont(ofSize:14),color:NSColor(calibratedWhite:0.40,alpha:1))
 let arrow = NSBezierPath()
 arrow.move(to: NSPoint(x:282,y:264));arrow.line(to:NSPoint(x:338,y:264))
 arrow.move(to:NSPoint(x:326,y:276));arrow.line(to:NSPoint(x:338,y:264));arrow.line(to:NSPoint(x:326,y:252))

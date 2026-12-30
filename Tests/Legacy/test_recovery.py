@@ -1,5 +1,5 @@
 """State-machine acceptance: never touches real apps, profiles or tasks."""
-import contextlib, copy, importlib.util, pathlib, unittest, tempfile, json, types
+import contextlib, copy, importlib.util, pathlib, unittest, tempfile, json, types, plistlib, subprocess
 from unittest.mock import patch
 P=pathlib.Path(__file__).resolve().parents[2]/'Resources/Legacy/recovery.py'
 s=importlib.util.spec_from_file_location('recovery',P); r=importlib.util.module_from_spec(s);s.loader.exec_module(r)
@@ -12,6 +12,7 @@ class Host:
  def __init__(self,app=False,bad_app=False,good=False):
   self.d=record(good=good);self.a=record(20,not bad_app) if app else None
   self.h=health(self.d);self.events=[];self.calls=[];self.children=[];self.checked=0;self.at_check=None
+  self.preflight_error=False;self.changed_before_stop=False;self.validation_count=0
   self.marked=False;self.shutdown_fails=False;self.stop_sticks=False;self.bad_start=False;self.replaced=False
  def lock(self):return contextlib.nullcontext()
  def snapshot(self):return dict(apps=[self.a] if self.a else [],daemons=[self.d] if self.d else [],children=self.children)
@@ -19,6 +20,12 @@ class Host:
   self.checked+=1
   if self.at_check:self.at_check(self)
   return copy.deepcopy(self.h)
+ def preflight_replacement(self,p,env):
+  if self.preflight_error:raise FileNotFoundError('replacement unavailable')
+  return {'test':'verified'}
+ def validate_replacement(self,token):
+  self.validation_count+=1
+  if self.changed_before_stop:r.refuse('replacement changed')
  def mark_attempt(self,p):
   if self.marked:r.refuse('重复修复')
   self.marked=True
@@ -42,7 +49,7 @@ class Tests(unittest.TestCase):
  def test_official_update_orphan_recovers(self):
   h=Host();result=self.launch(h);self.assertTrue(result['recovered']);self.assertEqual(h.calls,['shutdown','start','open'])
  def test_legacy_0174_idle_daemon_recovers(self):
-  h=Host();h.h['cli_version']='0.17.4';h.h.pop('cli_commit',None)
+  h=Host();h.h['cli_version']='0.17.4';h.h['cli_commit']='62f74502cde24882c5cced6ee8d96310112c1274'
   self.assertTrue(self.launch(h)['recovered'])
  def test_update_relaunch_bad_app_quits_normally(self):
   h=Host(app=True,bad_app=True);self.launch(h);self.assertEqual(h.calls,['quit','shutdown','start','open'])
@@ -100,6 +107,35 @@ class Tests(unittest.TestCase):
  def test_unknown_state_never_opens_or_quits_app(self):
   h=Host(app=True,bad_app=True);h.h['has_active_environments']=None;self.blocked(h);self.assertEqual(h.calls,[])
 
+ def test_running_0190_restored_with_reviewed_protocol(self):
+  h=Host();h.h.update(cli_version='0.19.0',cli_commit='f1decae6d078061f91ef6b96245836139eb16ff7')
+  self.assertTrue(self.launch(h)['recovered'])
+ def test_running_0191_restored_with_reviewed_protocol(self):
+  h=Host();h.h.update(cli_version='0.19.1',cli_commit='54933bffa71faefa01d14655274a40a8cbb6ca2d')
+  self.assertTrue(self.launch(h)['recovered'])
+ def test_0191_unknown_commit_never_stops(self):
+  h=Host();h.h.update(cli_version='0.19.1',cli_commit='a'*40);self.blocked(h)
+ def test_missing_legacy_commit_never_stops(self):
+  h=Host();h.h.update(cli_version='0.17.4');h.h.pop('cli_commit');self.blocked(h)
+ def test_missing_replacement_detected_before_old_stop(self):
+  h=Host();h.preflight_error=True
+  with self.assertRaises(FileNotFoundError):self.launch(h)
+  self.assertEqual(h.calls,[])
+ def test_replacement_changed_before_stop_blocks(self):
+  h=Host();h.changed_before_stop=True;self.blocked(h)
+ def test_future_version_matched_busy_reuses(self):
+  h=Host(good=True);h.h.update(cli_version='0.20.0',cli_commit='b'*40,active_task_count=1)
+  self.assertFalse(self.launch(h)['recovered']);self.assertEqual(h.calls,['open'])
+ def test_manifest_missing_and_malformed_fail_closed(self):
+  with tempfile.TemporaryDirectory() as folder:
+   p=pathlib.Path(folder)/'compat.json'
+   self.assertFalse(r.approved_protocol('0.19.1','54933bffa71faefa01d14655274a40a8cbb6ca2d',p))
+   for value in [None,[],{},'bad',{'schema':True,'contract':'local-health-post-shutdown-v1','entries':[]}]:
+    p.write_text(json.dumps(value));self.assertFalse(r.approved_protocol('0.19.1','54933bffa71faefa01d14655274a40a8cbb6ca2d',p))
+ def test_short_commit_only_for_replacement_preflight(self):
+  self.assertTrue(r.approved_protocol('0.19.1','54933bffa7',short_commit=True))
+  self.assertFalse(r.approved_protocol('0.19.1','54933bffa7'))
+
 class HostBoundaryTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
@@ -134,4 +170,52 @@ class HostBoundaryTests(unittest.TestCase):
    with self.assertRaises(RuntimeError):self.h.request(self.p,'POST','/shutdown')
    http.assert_not_called()
  def test_http_redirects_disabled(self):self.assertIsNone(r.NoRedirect().redirect_request(None,None,None,None,None,None))
+
+class ReplacementPreflightTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+  self.app=pathlib.Path(self.tmp.name)/'Multica.app'
+  self.info=self.app/'Contents/Info.plist';self.info.parent.mkdir(parents=True)
+  self.info.write_bytes(plistlib.dumps({'CFBundleIdentifier':'ai.multica.desktop','CFBundleShortVersionString':'0.19.1'}))
+  self.binary=self.app/'Contents/Resources/app.asar.unpacked/resources/bin/multica';self.binary.parent.mkdir(parents=True);self.binary.write_text('fixture');self.binary.chmod(0o755)
+  self.h=r.MacHost(str(self.app),types.SimpleNamespace(KEYS=list(ENV)))
+  self.version='multica 0.19.1 (commit: 54933bffa7, built: fixture)'
+ def runner(self,args,**kwargs):return subprocess.CompletedProcess(args,0,stdout=self.version)
+ def test_reviewed_replacement_passes_readonly_preflight(self):
+  with patch.object(r.subprocess,'run',side_effect=self.runner) as run:
+   token=self.h.preflight_replacement(record(),ENV)
+  self.assertEqual(token['version'],'0.19.1');self.assertEqual(run.call_count,2)
+  self.assertEqual(run.call_args_list[0].args[0][1:],[ '--version'])
+ def test_missing_binary_fails_before_commands(self):
+  self.binary.unlink()
+  with patch.object(r.subprocess,'run') as run:
+   with self.assertRaises(RuntimeError):self.h.preflight_replacement(record(),ENV)
+   run.assert_not_called()
+ def test_unknown_replacement_commit_rejected_before_signature_step(self):
+  self.version='multica 0.19.1 (commit: aaaaaaaaaa, built: fixture)'
+  with patch.object(r.subprocess,'run',side_effect=self.runner) as run:
+   with self.assertRaises(RuntimeError):self.h.preflight_replacement(record(),ENV)
+   self.assertEqual(run.call_count,1)
+ def test_app_cli_version_mismatch_rejected(self):
+  self.info.write_bytes(plistlib.dumps({'CFBundleIdentifier':'ai.multica.desktop','CFBundleShortVersionString':'0.19.2'}))
+  with patch.object(r.subprocess,'run',side_effect=self.runner):
+   with self.assertRaises(RuntimeError):self.h.preflight_replacement(record(),ENV)
+ def test_signature_failure_never_uses_force_fallback(self):
+  def run(args,**kwargs):
+   if args[0]=='/usr/bin/codesign':raise subprocess.CalledProcessError(1,args)
+   return self.runner(args,**kwargs)
+  with patch.object(r.subprocess,'run',side_effect=run) as called:
+   with self.assertRaises(subprocess.CalledProcessError):self.h.preflight_replacement(record(),ENV)
+   self.assertEqual(called.call_count,2)
+ def test_cli_updated_after_preflight_is_detected(self):
+  with patch.object(r.subprocess,'run',side_effect=self.runner):token=self.h.preflight_replacement(record(),ENV)
+  self.binary.write_text('updated fixture')
+  with self.assertRaises(RuntimeError):self.h.validate_replacement(token)
+ def test_app_metadata_updated_after_preflight_is_detected(self):
+  with patch.object(r.subprocess,'run',side_effect=self.runner):token=self.h.preflight_replacement(record(),ENV)
+  self.info.write_bytes(plistlib.dumps({'CFBundleIdentifier':'ai.multica.desktop','CFBundleShortVersionString':'0.20.0'}))
+  with self.assertRaises(RuntimeError):self.h.validate_replacement(token)
+ def test_external_binary_symlink_is_rejected(self):
+  outside=pathlib.Path(self.tmp.name)/'other';outside.write_text('fixture');outside.chmod(0o755);self.binary.unlink();self.binary.symlink_to(outside)
+  with self.assertRaises(RuntimeError):self.h.preflight_replacement(record(),ENV)
 if __name__=='__main__':unittest.main()
