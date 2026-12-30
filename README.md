@@ -8,6 +8,7 @@ Multica Proxy Helper（MPH）是 macOS 13+ 的独立菜单栏启动工具，用�
 - [安装与升级说明](Docs/INSTALL-AND-UPGRADE.md)
 - [可直接交给其他电脑 Codex 的升级指令](Docs/UPGRADE-WITH-CODEX.md)
 - [版本记录](CHANGELOG.md)
+- [官方更新兼容性自动检测与回归](Docs/COMPATIBILITY-AUTOMATION.md)
 - [Build 5 历史回滚版](https://github.com/shishupeng66-tech/MulticaProxyHelper/releases/tag/v0.1.0-build5)
 
 ## 作用与边界
@@ -42,3 +43,7 @@ python3 Scripts/distribute.py build/releases
 不提交账号、Token、个人设置、实际服务地址、代理配置、业务数据、原始日志、本机备份或个人绝对路径。必要的 macOS 系统路径、动态用户目录逻辑、通用私网 CIDR 与虚构测试输入属于程序逻辑，不是个人配置。公开研究资料不包含原始工作站指纹和业务运行记录。
 
 [隐私与发行资产审查](Docs/PRIVACY.md)记录了导入范围和检查方法。第三方模块保留原有版权与许可证；尚未选择项目级开源许可证，公开仓库不等于额外授予统一开源许可，详见 [许可状态](LICENSE-DECISION.md)。
+
+## 自动兼容性维护
+
+GitHub Actions 每日检查官方稳定版本及相关源码变化，运行固定 Build 6 / Build 7 候选源码的隔离安全回归，并按需运行一次性 macOS 原生测试。结果只供维护审查，不修改当前 App、停止权限或已发布版本。查看 [自动化说明](Docs/COMPATIBILITY-AUTOMATION.md) 和 [工作流结果](https://github.com/shishupeng66-tech/MulticaProxyHelper/actions/workflows/multica-compatibility.yml)。

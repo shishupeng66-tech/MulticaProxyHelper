@@ -1,0 +1,157 @@
+name: Multica compatibility
+
+on:
+  schedule:
+    # Daily, 01:17 UTC / 09:17 China time. No software runs on employee Macs.
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional official tag, e.g. v0.19.1; blank checks latest stable'
+        required: false
+        type: string
+  push:
+    branches: [main, automation/multica-compatibility]
+    paths:
+      - '.github/workflows/multica-compatibility.yml'
+      - 'Scripts/Compatibility/**'
+      - 'Scripts/test.sh'
+      - 'Tests/**'
+      - 'Sources/**'
+      - 'Resources/**'
+      - 'Docs/COMPATIBILITY-AUTOMATION.md'
+  pull_request:
+    paths:
+      - '.github/workflows/multica-compatibility.yml'
+      - 'Scripts/Compatibility/**'
+      - 'Scripts/test.sh'
+      - 'Tests/**'
+      - 'Sources/**'
+      - 'Resources/**'
+      - 'Docs/COMPATIBILITY-AUTOMATION.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mph-compatibility-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-audit:
+    name: Read-only official source check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      status: ${{ steps.summary.outputs.status }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Compare pinned upstream source; never execute upstream code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_TAG: ${{ inputs.tag }}
+        run: |
+          args=()
+          if [ -n "$CANDIDATE_TAG" ]; then args+=(--tag "$CANDIDATE_TAG"); fi
+          python3 -B Scripts/Compatibility/check.py "${args[@]}" --output build/compatibility
+      - name: Publish report summary
+        id: summary
+        if: always()
+        run: |
+          if [ -f build/compatibility/SUMMARY.md ]; then
+            cat build/compatibility/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path('build/compatibility/compatibility.json')
+          status = json.loads(p.read_text())['status'] if p.exists() else 'inconclusive'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('status=' + status + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: official-source-report
+          path: build/compatibility/
+          if-no-files-found: error
+          retention-days: 30
+
+  safety-regression:
+    name: Isolated safety fixtures (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: current
+            ref: ${{ github.sha }}
+          - name: build6
+            ref: 23e43b35600a637c0098c12154cd8576266fa0f1
+          - name: build7-candidate
+            ref: 646885fea185b8c0c1259b5bfde65ae9c08ac66c
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: tooling
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: target
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Run with disposable HOME and blocked network, signals and subprocesses
+        working-directory: tooling
+        run: python3 -B Scripts/Compatibility/run_regression.py --target ../target --output build/regression
+      - name: Summarize fixture results
+        if: always()
+        working-directory: tooling
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path('build/regression/regression.json')
+          if p.exists():
+              r = json.loads(p.read_text())
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                  f.write('## Isolated safety regression\n\n')
+                  f.write(f"Tests: {r['tests_run']}; failures: {r['failures']}; errors: {r['errors']}\n\n")
+                  f.write('Synthetic fixtures only; no production app, task or network is used.\n')
+                  f.write('The non-atomic check/stop counterexample remains a known limitation, not a safety approval.\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: regression-${{ matrix.name }}
+          path: tooling/build/regression/
+          if-no-files-found: error
+          retention-days: 30
+
+  native-regression:
+    name: macOS native fixtures
+    needs: source-audit
+    # Avoid a daily Mac job when the reference is unchanged. Run on all manual,
+    # code-change and inconclusive/new-upstream checks, including failed audits.
+    if: always() && (github.event_name != 'schedule' || needs.source-audit.outputs.status != 'reference-match')
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Compile and run MPH-owned native fixtures, not the application
+        run: bash Scripts/test.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-fixture-results
+          path: build/*results.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,4474 @@
+{
+  "schema": 1,
+  "upstream": "multica-ai/multica",
+  "tag": "v0.19.1",
+  "commit": "54933bffa71faefa01d14655274a40a8cbb6ca2d",
+  "review_status": "reviewed-source-reference",
+  "watch_files": [
+    "apps/desktop/package.json",
+    "package.json",
+    "apps/desktop/src/main/updater.ts",
+    "apps/desktop/src/main/daemon-manager.ts",
+    "apps/desktop/src/main/daemon-spawn-env.ts",
+    "apps/desktop/src/main/daemon-profile.ts",
+    "apps/desktop/src/main/version-decision.ts",
+    "apps/desktop/src/main/update-install-gate.ts",
+    "apps/desktop/src/main/main-app.ts",
+    "server/internal/cli/config.go",
+    "server/internal/daemon/config.go",
+    "server/internal/daemon/health.go",
+    "server/internal/daemon/daemon.go",
+    "server/internal/daemon/auto_update.go",
+    "server/cmd/multica/cmd_config.go",
+    "server/cmd/multica/cmd_daemon.go",
+    "server/cmd/multica/cmd_daemon_autostart.go",
+    "server/cmd/multica/cmd_daemon_autostart_darwin.go"
+  ],
+  "watch_prefixes": [
+    "apps/desktop/src/main/",
+    "apps/desktop/src/preload/",
+    "server/internal/daemon/",
+    "server/internal/cli/",
+    "server/internal/agent/",
+    "server/internal/runtime/",
+    "server/cmd/multica/",
+    ".github/workflows/"
+  ],
+  "watch_dependencies": [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "package.json",
+    "apps/desktop/package.json",
+    "server/go.mod",
+    "server/go.sum"
+  ],
+  "snapshot": {
+    "tree": {
+      ".github/workflows/actions.lock": {
+        "sha": "9a11bae8be07f736a7b0b72461d00901476af9f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/ci.yml": {
+        "sha": "d2f8e76a486cc72e9a02e5f8e8828bb6cd8ac40a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/composio-spec-drift.yml": {
+        "sha": "7bf19357df83ea4f2706dabfcb14eef3a7789557",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/desktop-smoke.yml": {
+        "sha": "ab86e5568f39f451c0ff6975e0af2a3d7b44a232",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/migration-numbers.yml": {
+        "sha": "feacab217cc8e1635d56932028013ffd33f71dfb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/mobile-verify.yml": {
+        "sha": "5050c243e4280b3c3e4ef2973b06ac8b206ed58f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/openclaw-config-smoke.yml": {
+        "sha": "0fe3332339ee70ee0439c327f94312cce49819e3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/promote-release.yml": {
+        "sha": "6d1d0c985c2696ab97847a640539ac94a3717428",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/release.yml": {
+        "sha": "ab66fee1e07a477170e91371ac6ccb9c5a204351",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/ui-performance.yml": {
+        "sha": "ebb8b454f8d5b82957e3b659beab81da7cbe9687",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/package.json": {
+        "sha": "d57ee2bdd1edd3e9dcdf4edf70d5afc4f12d2340",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/app-menu.test.ts": {
+        "sha": "3b843fdf2234f4b7c0f8ee6c9f67ba652c653ad8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/app-menu.ts": {
+        "sha": "63afe9123ff87159cb3fbbe53b7e4991444a548e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/app-version.ts": {
+        "sha": "42139949c5a2d204f7e51cf2cf1f228b00c0b648",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/auth-deep-link.test.ts": {
+        "sha": "026008e76784ac6011aa52265485f33a78340550",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/auth-deep-link.ts": {
+        "sha": "4f691080af9c5b0caf82d539e27d703329164348",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/auth-session-coordinator.test.ts": {
+        "sha": "d8a1dfa2c89fc5cb0de0ace447beb6acf6d071fe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/auth-session-coordinator.ts": {
+        "sha": "55edf3ebc30baba391c9b18a457f4eabfdb2b36a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/cli-bootstrap.ts": {
+        "sha": "bfad4cf8a8a10625a141ac8963449dcefe1db6e8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/cli-release-asset.test.ts": {
+        "sha": "d151ba2941d2c476718d15be8e9f89268536a6d4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/cli-release-asset.ts": {
+        "sha": "a8ad94bb5e4ae795dcd677da9b6e3b6ed9de9c7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/confirm-dialog.ts": {
+        "sha": "ae9c2cca819de5f13fc0a7be6800cae79dde3304",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/context-menu.test.ts": {
+        "sha": "7d66f18322b64da23b7756eeddbc72920d85c1bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/context-menu.ts": {
+        "sha": "07314a6d57c0fbe1a4d4a4dd30518bffd54c78b8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-auth-probe.test.ts": {
+        "sha": "dfaf4f8de992b457905a42645f03236a6929f610",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-auth-probe.ts": {
+        "sha": "b17b75c6d3aabbc50feb1d619b5ed13b38ff1d21",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-manager-copy.ts": {
+        "sha": "cd28ee02f688467e782ca4d9991a0c36d823cefe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-manager-log-tail.test.ts": {
+        "sha": "eeb242ca77fbe4eb144ef6a7a03201a407a31149",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-manager-quit.test.ts": {
+        "sha": "611e3131c58e1fd45087f8ae68242170d27fa776",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-manager.ts": {
+        "sha": "0cf5edb53e10ddf3188edb526bfc7be4b053e96c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-os.test.ts": {
+        "sha": "12e37fc1862a846c644fbde6123f4254f2fe2f57",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-os.ts": {
+        "sha": "77135fba54edf1d8dd7d4e4a8ca27581e612d8bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-port.test.ts": {
+        "sha": "b4c4a2de2e33e260ff38559bac908ecafc47cd00",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-port.ts": {
+        "sha": "e969e0b1c1425a4d63b4971c6063049ee1f30425",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-profile.test.ts": {
+        "sha": "7d69f5c543c321f9f000055e9e4ad73b4961ed1c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-profile.ts": {
+        "sha": "19e4345d8214661d5858577afe6ee1657b5ddae7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-quit-dialogs.test.ts": {
+        "sha": "dd8751bdecf46236d048b41863e04f97722c64ff",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-quit-dialogs.ts": {
+        "sha": "98e2a7e726d178d0d294abe31cd7f6698037b71b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-quit.test.ts": {
+        "sha": "afe101ceb45b22dd256bf70ef6337267cf43c19c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-quit.ts": {
+        "sha": "68b57ad7cf6786537a0f66ac7f3ea1e7d7b67d88",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-recovery.test.ts": {
+        "sha": "e35d1acc71c1cd615c860cca964d801db5473470",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-recovery.ts": {
+        "sha": "f3ac4ea9a878e8d1e18fabfcbeb185685d2a6feb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-spawn-env.test.ts": {
+        "sha": "ae1794db359e06b840fd5d22c34229172b8609bd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-spawn-env.ts": {
+        "sha": "4340f45f332d880c8036191b1c08f371676e6b4f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-tray.test.ts": {
+        "sha": "41fa05f34ed019cf22be64b37442c93e09560933",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/daemon-tray.ts": {
+        "sha": "9950dd5965d3b72cc29f0daaaf6f01d560f52e72",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dev-log.test.ts": {
+        "sha": "fab86f928f966e05c1cf43dc6290676eb4d9722e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dev-log.ts": {
+        "sha": "781b0675babd427d929b521dd7a6fd51affc1d07",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dev-toolbar-toggle.test.ts": {
+        "sha": "c72b689387e5e450877f6e8ae7a3524dc1f4c82c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dev-toolbar-toggle.ts": {
+        "sha": "76bcc86b08efcee1ae0c2bc91e7343d98cdb7a54",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dialog-locale.test.ts": {
+        "sha": "f4fa7b376c1bec0b7de61ab1159e2ae0332eb7aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/dialog-locale.ts": {
+        "sha": "766b4390da23217e7a9817c1e7996a7f7346c2bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/environment-focus.test.ts": {
+        "sha": "a9447609eae26a0bb759f7176a88043e7cf3f4cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/environment-focus.ts": {
+        "sha": "72bf04209aa0c9db1a6d891b4a2fde78467c47fb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/external-url.test.ts": {
+        "sha": "52aae506b689a271a3a1c42724a3d61a69188947",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/external-url.ts": {
+        "sha": "58b2c804042588c354d9b983f79c73a0621129bc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/freeze-breadcrumb.test.ts": {
+        "sha": "c00ce5388ea5e523ee89da5dd8246ec418dac14a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/freeze-breadcrumb.ts": {
+        "sha": "a27bb481f9ef3379446d47e5c685b7d47fd0f925",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/github-star.test.ts": {
+        "sha": "dadb9ac3e9d63a4e31b6b5eeff4de9c090131ae5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/github-star.ts": {
+        "sha": "798a3bbc1d76173c9ee35c26b55768a6c1bbc181",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/index.test.ts": {
+        "sha": "17451e943523b3bfe9c5fec60c399f16101262a4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/index.ts": {
+        "sha": "e003241e43463e18ea3f62d3b4f83f6657829061",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/keyboard-shortcuts.test.ts": {
+        "sha": "056816fd0b47b3315f0b88dcbf8cdd563f62adeb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/keyboard-shortcuts.ts": {
+        "sha": "5617bee79d0c949d7cfda806a492f7f653f33496",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/linux-file-dialog.test.ts": {
+        "sha": "bcc36e7411d0c884a2da3145c4e462edbe79193c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/linux-file-dialog.ts": {
+        "sha": "eff6211622747787b323ee5d84fbf3d24597ffa8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/local-directory.test.ts": {
+        "sha": "f9c2393038bfcefc235217cdf50befb58236b29a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/local-directory.ts": {
+        "sha": "4f523229a570c3e6a7cf46d58ba8570f49649fb9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/main-app.ts": {
+        "sha": "267ae31b4bbd9524b6841917cabcf7d6f31f8bf2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/main-window-registry.test.ts": {
+        "sha": "63eaaf60b1736f76c2398382dc16816b8c06cf87",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/main-window-registry.ts": {
+        "sha": "7fad76a1325c4ce4481fc9c69288204f5cdc2910",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/navigation-gestures.test.ts": {
+        "sha": "3133f6dc39dd0c16984dc2f9da35b1444e3662d8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/navigation-gestures.ts": {
+        "sha": "4aa8af7550e88824db5780aca79fc94b48897159",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/navigation-guard.test.ts": {
+        "sha": "98432db611e7ae328e0017a4e65bb2278b521772",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/navigation-guard.ts": {
+        "sha": "498ba050aa5f6e8fe9f4010ba4a4b680ae419d23",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/notification-gate.test.ts": {
+        "sha": "c8ee6a94bda992891b853b4513f00b983552423d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/notification-gate.ts": {
+        "sha": "0e3efb82ae52c1a0c9452460be75cf76c5e40188",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/path-fallback.test.ts": {
+        "sha": "4d07d5dacecfe6df966270297738b1e96c935604",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/path-fallback.ts": {
+        "sha": "1eab913c5786ac3dcc778ac590ec8937bf0ffe4a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/renderer-recovery.test.ts": {
+        "sha": "4ad22b3ccca02d13aacc5dea9bcba761503beb5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/renderer-recovery.ts": {
+        "sha": "661324301d95593921ea3947c655747e00742b30",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/renderer-web-preferences.test.ts": {
+        "sha": "2745c891bf74d9063e24d7423017aab68fba0939",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/renderer-web-preferences.ts": {
+        "sha": "030fa9e13d80c22482106a5c14cb7487a44fd3e9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/runtime-config-loader.test.ts": {
+        "sha": "c391358dfbc81f0e59164208da9176606385fb71",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/runtime-config-loader.ts": {
+        "sha": "5fb9734c93aa0c5fd23c1b810376ea9662fca87c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/stdio-guard.test.ts": {
+        "sha": "005f5b4ac0ddd5175308b3ce370a279f28bd18b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/stdio-guard.ts": {
+        "sha": "adc55ba0f5c0737e24cfb90c042a9fa10e3711d1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/storage-client.test.ts": {
+        "sha": "c9b5c3cd1dc07f76ae534bfcb55c926e61533b81",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/storage-client.ts": {
+        "sha": "3d77389ec8d757964c4cb784f738927f27b01abd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/theme-folder.test.ts": {
+        "sha": "59d5a9fe3be60ecdda519d55d7bd9b9933027e71",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/theme-folder.ts": {
+        "sha": "6b4fa0d90d307f696948653a90138e0d2b577169",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/update-install-gate.test.ts": {
+        "sha": "46f84140c856bc899d8c878bf0e2ddb96c021936",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/update-install-gate.ts": {
+        "sha": "76ae669cdab92a323f6b3550eb747352371b79d9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/update-install-lifecycle.test.ts": {
+        "sha": "e6d571e0798f803703a1dae5663a015f1bbd6317",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater-errors.test.ts": {
+        "sha": "a5fdd1b13c15da8a8bade9d1b1548a86f088fd02",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater-errors.ts": {
+        "sha": "e053c33f5a9874ee95487457ca45020e1ba8e575",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater-preferences.test.ts": {
+        "sha": "57a2f8bf8a899febee549b18c4243dee4485ca7e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater-preferences.ts": {
+        "sha": "1db2251655544dd9e4bea5d711c73188d2e6e15b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater.test.ts": {
+        "sha": "feb394a791fca913fd15b07985333f4d1622a1c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/updater.ts": {
+        "sha": "af108fae94f0750a7d4cdb16f0117a5f9724ec72",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/version-decision.test.ts": {
+        "sha": "b7b3f1a4bfc0dcd97e55913239e110c0dc644207",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/version-decision.ts": {
+        "sha": "9a00294019f4ab246f8afdcd04065255a7593410",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/catalog.ts": {
+        "sha": "903a8ad537d894d0db742205118e09a971b99b2e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/engine.test.ts": {
+        "sha": "e8f12662b6e53e6b9a9e91881399ec569b0dd68a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/engine.ts": {
+        "sha": "a21c45be286cb579f4e0653015b045a59e7b7427",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/history-store.test.ts": {
+        "sha": "5a8911367d8b793efea1a627d9387f770635250d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/history-store.ts": {
+        "sha": "91058492733eb9f9de198e1a29288e4432c95f40",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/index.ts": {
+        "sha": "3e29e0e7f8d0a45302d97398e1219e2e82167240",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/model-store.test.ts": {
+        "sha": "c4e2bb97f60060f007858589bd7b6d092495ce8b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/model-store.ts": {
+        "sha": "e4b1638297e7b77599a570b328880cc736f05c4f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/worker-protocol.test.ts": {
+        "sha": "006f88f3b97f312353b29e124e6cd20865dde2ea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/worker-protocol.ts": {
+        "sha": "6aedd2bec02e1a3cf29212ed2e588f154104dcb9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/voice/worker.ts": {
+        "sha": "4c4f88a162c55e7ec3850f0f2acb5345e603b7eb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-foreground.test.ts": {
+        "sha": "4fb3438b3dd32c3989ed126afc4c834578cb53b0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-foreground.ts": {
+        "sha": "87a25973f58ff48f9849f034e024e1c378d02cd6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-state.test.ts": {
+        "sha": "26020f49b32b38d7eb4587df71e8c67aec6f80f6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-state.ts": {
+        "sha": "2f04b1e53fa056ab3455f46d519663c1e95ac5e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-theme.test.ts": {
+        "sha": "ded78753f6b351441bb87d826c360e13dbd4e3de",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/main/window-theme.ts": {
+        "sha": "c5688a3ef45cfc8b31e90082fa5e07279a75cfef",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/preload/index.d.ts": {
+        "sha": "7c78c271d7ad299d582395c817e0c0a607c5f2b1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "apps/desktop/src/preload/index.ts": {
+        "sha": "2862b025994de8dcb6f392e0fdc8efa224dc5b4f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "package.json": {
+        "sha": "f18b58619ff42ebe31cb59f89d69e8e8e6f5c150",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "pnpm-lock.yaml": {
+        "sha": "0f7f62760c9fada23d10e3d9910b8fbe003a3b72",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "pnpm-workspace.yaml": {
+        "sha": "f8378b54b0530d4abf66ae7c718ae7511511ee24",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/attachment_link_rewrite.go": {
+        "sha": "699c27b93c2ff9c98ff353d8fc06eeb646e1fdd6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/attachment_link_rewrite_test.go": {
+        "sha": "a93f71c9914ce3f41a55e3749e6bb589be9770ec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent.go": {
+        "sha": "0a06849d6f6fbede473402dbad54a4bb2aa47d79",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_copy.go": {
+        "sha": "eca30c5e8192f8e6cf6f331ba15bffa4ac83f703",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_copy_test.go": {
+        "sha": "60391c44cf75f77028168a4e82d4f982dae8c904",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_env_output_test.go": {
+        "sha": "e993067bd1b69c6cfb92169842275f097e893a03",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_mcp.go": {
+        "sha": "615ed0016c164b6b8184b95eb8aefaca9bccc317",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_test.go": {
+        "sha": "27f70a052f68d31a27c89a1040c685ed3a06ee48",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_agent_validation.go": {
+        "sha": "2a4ee39b65b61445ec3217a3fea8bf4ee939211e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_app.go": {
+        "sha": "055731a7a4ad771f5e2ed5b2b82788613f0b9016",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_app_test.go": {
+        "sha": "8bea919ea475421fe044e9a0bba69ada948e4f4c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_attachment.go": {
+        "sha": "5e712787e11999a2c289e56285c421e3a8c05ef7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_attachment_deadline_test.go": {
+        "sha": "99dd3ab4b05f38aeaa7684186d86beee277d4f60",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_attachment_test.go": {
+        "sha": "805268c8bdb3fc277407679f045b041d50f8a7f8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_auth.go": {
+        "sha": "ea95785c6c3928cbb00352d732c31c79492cc69d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_auth_test.go": {
+        "sha": "dcefd3376957a8145dd6fb4166dd9bca1b61ed6c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_autopilot.go": {
+        "sha": "ae90b4e09b8af99f951aa1d7fa7f2674b560bcb1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_autopilot_event_filters_test.go": {
+        "sha": "23b07cb6c00951619eef4a76e59dd576e1278b3f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_autopilot_rotate_url_test.go": {
+        "sha": "6ca46d8ec19881689d60c9f0bf6b8ddb6cdd3ebe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_autopilot_test.go": {
+        "sha": "69522388a1f759899d34e280cb34ff34cd152fa1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_chat.go": {
+        "sha": "59281788f22d8279d642a111abb7824fbec8a60a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_chat_source_test.go": {
+        "sha": "90d567b47ba49d02928c290ae589b3ce0c71eacd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_chat_wakeup.go": {
+        "sha": "85cacbc2dedba8b7df4e2ae47bba6f3e6a0074b0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_comment_receipt_test.go": {
+        "sha": "aec6dbedaeda021e215e93db0d1f4537e44276ae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_compat_test.go": {
+        "sha": "eff2ea4c66babf7b13a0ebc135b1d2978092d91f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_config.go": {
+        "sha": "a2130e32848c7024aedd24afafe591c5c9b4e682",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_config_test.go": {
+        "sha": "8960f42edd6fd9f585ea6a3f3a1215741f23dcec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon.go": {
+        "sha": "ac496f02ad99219e6eb33a1fe7d862456b24074d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart.go": {
+        "sha": "3111eceba73ed8bf3c2d772dc411825a60859432",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_darwin.go": {
+        "sha": "a55d9ac8f00956fe889bcdf5c017a00a3ba64ddd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_darwin_test.go": {
+        "sha": "7af4cc00246be2e599087fa6cb3ad08752e2b962",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_linux.go": {
+        "sha": "d727c3bc9d08a7c3a940fbb5453891797f6adb7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_linux_test.go": {
+        "sha": "bb38c5fae12675e188aaf4c4860e9b3639263ab5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_other.go": {
+        "sha": "9788ca97dd59dbc03406b85b5ee169a04b9c9b49",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_test.go": {
+        "sha": "ac38b2962e22accbbeab039e7468730dff80ecfa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_windows.go": {
+        "sha": "295abbbd3e614200b18a07a5152dc114c3706a2e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_autostart_windows_test.go": {
+        "sha": "63f371232cef9c1379ec06c012337076bfb9ef2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_diskusage_status_test.go": {
+        "sha": "40f89b53b61e6ed3fefbe38d8c165ed3bf07e4d3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_foreground_log.go": {
+        "sha": "3c33d17be7a15cebdc3d6f27f6440ddc106adc65",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_foreground_log_test.go": {
+        "sha": "dc63a9975c1757fbbe7cd4e596a8148d4285e35f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_gc.go": {
+        "sha": "5dca16d1ec196c89ff3be311bd6431dd317cac42",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_gc_test.go": {
+        "sha": "87adf6e76beb755ec0d031ed9015c9ffdee3e7e2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_gc_unix_test.go": {
+        "sha": "3fc51314c869a49263b215bed3ef4bbc80fe3826",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_identity_test.go": {
+        "sha": "c561f2819d3b8b49beaa2620074cc98316de8934",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_log_policy_test.go": {
+        "sha": "24fff8d4513fd8ca7a0880882c26884eb63e9028",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_log_test.go": {
+        "sha": "62be6005fd5069f7b2ee54dfbf39e1b727d21e26",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_logs_test.go": {
+        "sha": "8dcd565103be25d7717e05456cb33df00efb27a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_port.go": {
+        "sha": "8302d7644ac03d9d316af515e0792db7ce79b409",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_port_test.go": {
+        "sha": "79cf53a2e1f6031e4954391aa08ea67d2b42c6ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_precedence_test.go": {
+        "sha": "bfac2da344396eedc09a5f6a759198c73c73b1c0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_probe_test.go": {
+        "sha": "8e72fc680f36e3e69cfd5928e314904112d2c750",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_profile_lock.go": {
+        "sha": "5f589a72cd33c9c01d283bc28c50937082218120",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_profile_lock_unix.go": {
+        "sha": "4bfedd3c377adc45a0f5e62163e637430683b3f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_profile_lock_windows.go": {
+        "sha": "024fef446945b9c2560ab108ed3a249ef2bdd6cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_replace_linux_test.go": {
+        "sha": "dd10121189a1ea63de518dddcb53fe3106c7029a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_shutdown_result.go": {
+        "sha": "760765bcb29b58c80946a7eb7b9294502c1a58b3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_startup_test.go": {
+        "sha": "22208fbb4c9545a2d55ce97a6e84981f9be935b0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop.go": {
+        "sha": "6afb8f6925a60e207a1fd5bc5beff24a6fe5ae3d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop_agents.go": {
+        "sha": "307e0801ef9a397f79f9c50f83deef5e1da2e45b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop_agents_unix_test.go": {
+        "sha": "c7c14e058a9678b441ac118f81c59719d045d319",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop_completion_unix_test.go": {
+        "sha": "7a6ad524059c6ffcde8e6d7c4a59b3ea747ab673",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop_test.go": {
+        "sha": "ff58edc9929c2c040e70fd72cc0f133b73b4e286",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_stop_unix_test.go": {
+        "sha": "369514237d6f192bb99c157e7d70ddfca84866fd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_test.go": {
+        "sha": "631bbbba495a2b9104ec607582c964127efc0c7c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_unix.go": {
+        "sha": "6c765eb69d7445bbfa5dc8a0b43f5d7bf23f4a78",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_unknown_profile_test.go": {
+        "sha": "543a13b4f2c23c7425ff6569a1c83f3bd9431775",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_daemon_windows.go": {
+        "sha": "2950eb8181329af6011dd1b0923401df459cb1cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_doc.go": {
+        "sha": "d6f10fa25c96c6ecdd8dfc5b60f0418e266aa959",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_doc_test.go": {
+        "sha": "0fe4b531583717d9a25ab183c3e6e4cba08cca33",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_environment.go": {
+        "sha": "824de700bd8b16a72a2c304232ecb8c2801c34a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_environment_test.go": {
+        "sha": "9d5881f27200830a6b7b91b1ba6bce834a1c1cfd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_gh.go": {
+        "sha": "c4ce41b2475a11128b0e22406eb68bcecddec783",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_id_resolver.go": {
+        "sha": "4b170e54c0bbb57d61d45e8416f72733e6bdeccf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_inbox.go": {
+        "sha": "ed7f7ac87d3d60c60d1d74d890f1509697dbda38",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_inbox_manage_test.go": {
+        "sha": "a90fc98f67f73713afbbe174bc9794e2f62fc4b4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_inbox_test.go": {
+        "sha": "05aae8ed3ab62dc0433e77de12d04493d105be1c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue.go": {
+        "sha": "d1725787ef105efbe39b3403cd3865de3ac65690",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_attachment_test.go": {
+        "sha": "a3f06c6bb087c3b175a8d46b0d20f49140d53ea5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_batch.go": {
+        "sha": "bdfe6daf81ac0a1d2557cedc5d76631fe112cb78",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_batch_test.go": {
+        "sha": "0bc892d7ef4dd6b14c3b4c3418617f674db467bf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_blocker_test.go": {
+        "sha": "40ddace2e969ca88c83ae32aa4d3e999083f5244",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_comment_bare_mentions.go": {
+        "sha": "ed374004562714bd27bc669a3a2af0e6bb65709e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_comment_bare_mentions_test.go": {
+        "sha": "cb7f2698a8aae21fb39930d702fced31fc13a168",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_comment_steer.go": {
+        "sha": "0f7f2eb7d6734d4d43a2cf267d3f425834656588",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_comment_steer_test.go": {
+        "sha": "7157c371beb9eb47750df3abb86146ab9fa48eeb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_delete.go": {
+        "sha": "6a4c5ce3caff6dc469f8cc2a0382000b72e292a4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_delete_test.go": {
+        "sha": "7e288d43513202b2b415b757888c3a975041e48a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_fields_projection_test.go": {
+        "sha": "f087e746b296fd679ecc6e806a7cdf092eb517d2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_label.go": {
+        "sha": "4a3aef14e25a0ef01f0861b7021bd02bfe3a8ad5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_label_test.go": {
+        "sha": "e492a6985ddb796df2dc58f8a3d17ca664db341b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_metadata.go": {
+        "sha": "890b72592d6d6730d3b6e6be4ee84ccea4a2781c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_metadata_argv_test.go": {
+        "sha": "eb26b3fa9a3c1065208e704ca1f3f62a173625bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_metadata_test.go": {
+        "sha": "258456b22c5047aad2a63decc1e47c2636ef7743",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_picker_test.go": {
+        "sha": "596e1a12471e3914eb9b2db7c665b3e34236bab1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_pr_auto_complete.go": {
+        "sha": "cafd330dd091f9f18350b8b3e2ccaab382b3cb4b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_pr_auto_complete_test.go": {
+        "sha": "07f4ccfc05ec342d7127c868d61c1180bda7a463",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_property_filter_test.go": {
+        "sha": "17b5280021fe976c2c7bf9a405219657546d3bc0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_question.go": {
+        "sha": "8288c07d31da56a721488ed85296a60f38151b05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_question_test.go": {
+        "sha": "2b1e6981425436f58e68d12857e3907cc879914f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_reorder_pagination_test.go": {
+        "sha": "c2ae0153908b42b0b78a9ea9a090ef861edc83ec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_reply_actions.go": {
+        "sha": "199e823fb7f4ee1e1ed770d9cfc2d87b0dc0fdad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_reply_actions_test.go": {
+        "sha": "8ff94182991eba34ad6d549def93e2f7801dd53e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_rerun_test.go": {
+        "sha": "db325a751c49f19a060b8ed7f3934f92d51224a5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_resolve_properties_test.go": {
+        "sha": "8c17df86b9fbe53ba57e055782569f75a2128309",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_run_outcome.go": {
+        "sha": "943f01e4fa3153b021146189cad99d193d15a343",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_run_outcome_test.go": {
+        "sha": "5155718f477ef7c8d47b93f880611b9ed93dae5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_status.go": {
+        "sha": "66d127b0e5d5e2cfc2b048f590c721e4dd1ddaee",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_status_test.go": {
+        "sha": "8303c05ca4ebf009b214469b1dc2671dde3ce427",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_test.go": {
+        "sha": "4219a7ef27ad2bc8b9a6ca546953fb3dc8698316",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_timeline.go": {
+        "sha": "4f85636efb2608d2bb94d03ae54533a0605259ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_timeline_test.go": {
+        "sha": "f0afdf10b6a59cf613e605db589d93c2bc922003",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_update_description_test.go": {
+        "sha": "5f4b0cc81138077ee1f7bae4764586de6c1757c6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_wakeup.go": {
+        "sha": "e20f2d904f8b918d28f03e53e1e5f56625e5abca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_issue_wakeup_test.go": {
+        "sha": "dd5a02b3017171d44d50a3beaea48e9701d9b8b3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_label.go": {
+        "sha": "d1487b16af22f79586eb49a98a80bd7324a032c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_label_test.go": {
+        "sha": "79e774bb856502f84ec36068cfcd70614bddfacb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_login.go": {
+        "sha": "9fcc54c7191cac3af2d113910010225b74ad485a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_login_remote.go": {
+        "sha": "5f6e1ab0435dffa7819c0a6b3815d0d0b11e1320",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_login_remote_test.go": {
+        "sha": "e5b7fc218ec758b516fe6341a164a6c540d3372e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_login_test.go": {
+        "sha": "936cfc7c682be312d6fc30fd6c8ab27185248255",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_mcp.go": {
+        "sha": "f3d1a2dafbc57d7e8d399812e7f5e580622ae60a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_mcp_test.go": {
+        "sha": "81cc30eef441b97677b3dfd0d367f1e967aad9e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project.go": {
+        "sha": "daea766fd6af6272a814d251c4d84b91e73e86a1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_archive_test.go": {
+        "sha": "9773847bc2efd0ce53640b15783e19c4a3e68e1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_checkin.go": {
+        "sha": "4befa669851e7bfb9a785605d2c52596a882595e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_create_workflow_test.go": {
+        "sha": "eef0e088daf8c0c0f78b4e3f35b841f37b45e12e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_edit.go": {
+        "sha": "2baa98956601778afbcdd7e78ba720ede514762e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_lead_agent_test.go": {
+        "sha": "fd41bfc4d916fa2fc39b25e9f7faf517be0af55c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_list_test.go": {
+        "sha": "bbcaa60795a0d6c2426b6284525ed6dbc78c9274",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_member_test.go": {
+        "sha": "f1eb372c598bf0c1c6db1a6cbb492d332582e79d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_progress_test.go": {
+        "sha": "558e51397a7ad994449b0d940ab532468125a791",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_project_test.go": {
+        "sha": "aa0f295eb580dbaf740f20c2b53b22d66e465251",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_property.go": {
+        "sha": "37c828765870842f87873f14df0f9e78500825ae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_property_test.go": {
+        "sha": "4d55e20b1a81b685748a4d262e03ad3df3aec96c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_quick_action.go": {
+        "sha": "8db592729d7dcdeaf3556b801e859ba72115f062",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_quick_action_test.go": {
+        "sha": "36a670cfb9c0fe4fb4c7976644d6db6bdaee7611",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_repo.go": {
+        "sha": "e6466e57d99108c8d3a69493d38cb4289af0274e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_repo_gh_proxy.go": {
+        "sha": "2d8bf6612c38e0bbc255f4a1347906da7724b9d3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_repo_gh_proxy_sync.go": {
+        "sha": "98cc78f8fff2cbab3bd507e6089fef823cd0f492",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_repo_gh_proxy_test.go": {
+        "sha": "02960572e1171652f8bd97292a2a257532c9ee5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_repo_test.go": {
+        "sha": "09c1709777eb62a957bc5b1c3bee8e97d2727892",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_runtime.go": {
+        "sha": "76c4ed3367704922c51e093c75dcb5403a2ab221",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_runtime_concurrency_test.go": {
+        "sha": "05ba6f847bacad0311223e1f2e27c98d49debcb5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_runtime_profile.go": {
+        "sha": "005673102610750b1fe389f568b698ad810e711b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_runtime_profile_test.go": {
+        "sha": "effc232ef7967c6ed4aaff72b14d338d1e912eb0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_runtime_test.go": {
+        "sha": "074f4f231c3e5292f34356def87839f7fa7b4a57",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_setup.go": {
+        "sha": "060979a0f85028c5a7956b789fc033bc2a5cef8b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_setup_test.go": {
+        "sha": "23e2ca464dfaeb88e55af89b1b1a0f524ae4dc2f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_skill.go": {
+        "sha": "73239016f8e17e8be7d5d7b49304dfd70fc813b6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_skill_label.go": {
+        "sha": "006ff0f1d50c2d37679dc4ea10164a9da9909626",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_skill_test.go": {
+        "sha": "a4171c52a87d4b0b1488b216ce504472a686a80c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_squad.go": {
+        "sha": "26fe2b7d4d24d02320e732215292bbe33ea67f62",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_squad_export_test.go": {
+        "sha": "efb061bb106289e8e0c67aeaaaffa848e3794a9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_squad_test.go": {
+        "sha": "1f00f2de2cde13a9f3da109abe0928881c3cbc7e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_text_test.go": {
+        "sha": "4a4b38d865d0c1d96e1879ec2d06dcd807b6aa2f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_update.go": {
+        "sha": "b3998ad586523b16085f0bfae5d4bb8372d0baae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_update_test.go": {
+        "sha": "f968796eb108032cae01fb31025776f6cbcf545c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_user.go": {
+        "sha": "f459b08183d6dd341904eabbe6b769560a051b9b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_user_test.go": {
+        "sha": "9f2fc914d28a43922b2eb620a645433f38ae773b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_version.go": {
+        "sha": "72438b5324b07707afb80869ac44318782a0ab20",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_view.go": {
+        "sha": "ebf10208e7a1d764f621c0febdeb41b86773c8b7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_view_test.go": {
+        "sha": "765a847b0415e0bd754cbc59e4e148a186754434",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_view_write.go": {
+        "sha": "0760d185bdca9e287b22ec30e9b39802a7a68c5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_view_write_test.go": {
+        "sha": "c63bff80525e1d6853cab36a5a2e8dcb4ed7ad14",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_workflow.go": {
+        "sha": "394b6e4c3a456328c3721369ed6dad520b231237",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_workflow_test.go": {
+        "sha": "84938283b3050dd1fb5b73e612d576280612bddd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_workspace.go": {
+        "sha": "5bdace79e35d1c6fccdd4fb0f50538b378b3f578",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_workspace_mcp_test.go": {
+        "sha": "4bd5b4411068c08701417e1267669a55e1b47317",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/cmd_workspace_test.go": {
+        "sha": "07ddb8b25ca112bf8a058a1fe7a9cd7c4362f15c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/daemon_log_tail.go": {
+        "sha": "80a14c6a2071b41be3e65dedb98c4740d29af3b1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/daemon_log_tail_test.go": {
+        "sha": "e67973e34986f9c4fb0c02fb8cba6918c0e124a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/dev_env_profile.go": {
+        "sha": "cc866a77f27dd16ddac035951c71e7c60521c010",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/dev_env_profile_test.go": {
+        "sha": "6a607979d17a478049780b964122451e781c97c5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/help.go": {
+        "sha": "162d39cfbe95ba4b1094986b2da03129a6b1eae9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/help_test.go": {
+        "sha": "51a18bc59c2e846ea10f9e4640ff3c694d6d7479",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/local_path_link_lint.go": {
+        "sha": "35d8c9ffa3cc598fbad8b39e7924c01057edaf5d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/local_path_link_lint_test.go": {
+        "sha": "0089dc05a5f36a483e4a4062e187434191dc2c49",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/main.go": {
+        "sha": "398402c11477b6d25e134462c23714e0ee840e5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/run_terminology_test.go": {
+        "sha": "afd0a8bc265e92e042c051089e53d1bd6dd604ce",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/stale_marker.go": {
+        "sha": "1ba83b4d9a00654e5450b73796247efbe831fbda",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/stale_marker_test.go": {
+        "sha": "3a500d5aa353676e729cd89e76bb5795fe2af11f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/tls_settings_test.go": {
+        "sha": "c268aefc8913e0f484455e1358ea678ec11f1ad1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/cmd/multica/workdir_guard_windows_test.go": {
+        "sha": "5e8cc78ec9f3d479b08e4a516a8a7996ab2bbe7d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/go.mod": {
+        "sha": "53f5f52e89b1484dc4f27da29d30d30e3676983a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/go.sum": {
+        "sha": "b6ee5a5cc302e2f88e13922807fc9a0665ce5311",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/client.go": {
+        "sha": "d0f32bcbb1f1ba9a7925003713b7264f33e1288e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/client_test.go": {
+        "sha": "7ba30ecf77c6bf8ffed9444096f7f11d3ff074f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/config.go": {
+        "sha": "87232b85b70673ee28c63cd45c527d1eb6ebb4f5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/config_json.go": {
+        "sha": "51bc4d509e9427e8e086e22eeb7787d6ed85180c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/config_json_test.go": {
+        "sha": "586e22818832bc8ade0a2396b48ccb01e7813658",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/config_test.go": {
+        "sha": "72d31ed1e8cd4d2cc984fb2f5e410f53294354b6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/download_deadline_test.go": {
+        "sha": "17118619b3aeb3d438fb977e4436f4f36ff6b220",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/errors.go": {
+        "sha": "9de0437777c2a8dc98d956a77749c455f8bd1f0d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/errors_integration_test.go": {
+        "sha": "1ca5a03260a3348f6ac2dd9f1e9c2a58da306819",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/errors_test.go": {
+        "sha": "ebbfc4a2b0b5ab0b3288c91c8dc612f8b10b1e87",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/flags.go": {
+        "sha": "c67d92aecdaae482295b823cb09c61d7942b1dab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/output.go": {
+        "sha": "e403038c9f31ecd6fd37fb1f80da44544ff4f041",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/request_id_test.go": {
+        "sha": "b06e0f3d767aa981443c6554204b5f5eca09fd89",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/server_version.go": {
+        "sha": "1dcdb541dbd1452f06428767f119f944248791dd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/server_version_test.go": {
+        "sha": "cbf0a58dfbc3fdf0004a20e9cda463670d045d1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/stable_exe.go": {
+        "sha": "f4471d1654e773b4beab7dd5121565733e7634ba",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/stable_exe_test.go": {
+        "sha": "a7e2828c96d11ec23a555d30f589c7b93ddb1cc3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/stall.go": {
+        "sha": "5e24026f031e6d4908b38860a29c37b64e76d938",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/stall_test.go": {
+        "sha": "14f3cbceeb9b3c968196be74b399b6b0ca9b8d76",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/testmain_test.go": {
+        "sha": "2fc893d8fe55cc971150d9d4519f85b43af1f0b7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/update.go": {
+        "sha": "44a4a40863b306b693d137a94aae07bab073959d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/update_source_test.go": {
+        "sha": "93e78e29a22edf8a998fd4640717a450408081b1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/update_test.go": {
+        "sha": "9c592ce130631d85b414eb48b8ba3f970a2eef21",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/update_unix.go": {
+        "sha": "aab7d8d39957d3af87b4572dd49724b684b2d79c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/cli/update_windows.go": {
+        "sha": "a2e212b2f1c5857253f0f3e9af43d3afb3df8a24",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agent_command_names_test.go": {
+        "sha": "6809e675b9fc1a6e585aca4aca07897ff0664f0d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agent_path_selfheal_test.go": {
+        "sha": "84ca26e125bd51828c2a6515353a1b56b178108e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agent_version_refresh_test.go": {
+        "sha": "3e005f0d6049a9347e46fb4dd8f68b81f46ec9b3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe.go": {
+        "sha": "d6b3229472fb0ea53d3c8eabbc3e9befd97d4b19",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_codearts_test.go": {
+        "sha": "13162d1235772a85a6ce323ca11aa107079c6d93",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_devin_test.go": {
+        "sha": "95d893fd5a8e605827ef441c81d057c53f40f74f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_dsh_test.go": {
+        "sha": "52d818342100a19feb5c3c1a997b7cda22217a0e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_hermes_unix_test.go": {
+        "sha": "eab38c912acbb6ba005fc8b9e6c39fc6dfb7ff47",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_mise_unix_test.go": {
+        "sha": "271052719f8bafb45d7ad8e3d7df16bff8ab7285",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_omp_test.go": {
+        "sha": "c5ee6555d3107d5aed0c9bfc87e10ab51b0d64a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_qoder_test.go": {
+        "sha": "07da4fcbf667abb83364b41106e0fb70b5ae829c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_zcode_bundle_test.go": {
+        "sha": "0532a2c6eb04d98d85810b7311e3aa3c3bcf28af",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_probe_zcode_test.go": {
+        "sha": "b9f97000a8e3895f299b6ba9e406aa406dcabfec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_refresh.go": {
+        "sha": "0b71a0f9c56e8d5234ea406f58d35cd08c836f5c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/agents_refresh_test.go": {
+        "sha": "15a7c5363d93b2d11a03ebce37b078ae08a93d37",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/amp_test.go": {
+        "sha": "1feddb83c7800da580b05285b88d6f7a0c2b7ce6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/antigravity_resume_unix_test.go": {
+        "sha": "581918f2745b7414c9bd23c9464a78f343bcbce4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/antigravity_supplement_gate_test.go": {
+        "sha": "96f4ee041819c65d6d81dc289f1ceb8bb3e738c5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/artifact_matcher.go": {
+        "sha": "52ec2b424fd486766883aabb979aa7d335ea4bc8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/auto_update.go": {
+        "sha": "646e4e2e14a0feeb6ffab858deb5885a1078b625",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/auto_update_test.go": {
+        "sha": "ad7f54f63afdaf5ef0b91159514054ce6149325c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/canonical_path.go": {
+        "sha": "66b40baa142cff29e404396c612309e47bb97e13",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/canonical_path_test.go": {
+        "sha": "4e724bb4303520715678a8496b1947ce7d864408",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/canonical_path_windows.go": {
+        "sha": "ef7b6d078ee3d45a7ad3720ce7b9d69f2905a73f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/chat_skills.go": {
+        "sha": "92134086d56ced7dffce5dfb05af62022ad4bc31",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/chat_skills_issue_test.go": {
+        "sha": "7d4d7ff3cae7ee2c5c984d7e8108f346754e993d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/chat_skills_runtime_test.go": {
+        "sha": "9b2c7bcf5b3ce89735d5630dfe4e5d28ea5bd95c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/chat_skills_test.go": {
+        "sha": "6527baeed3be42fc1cc1b60e14aaff413b8b98e3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/claim_recovery.go": {
+        "sha": "078d04f852bad8a85cb57c6e2024a702d52713a2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/claim_recovery_test.go": {
+        "sha": "141b39188c4b6bf324f5afd9ab6d43770860f19d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/claude_apps_overlay_test.go": {
+        "sha": "e6d5bb6456f3c618eb51c921abdf76ba0e0d0e55",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/claude_plugins.go": {
+        "sha": "cb257cd83d1936cfc7be4fadafe60c7cfbc3878d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/claude_worktree_resume_test.go": {
+        "sha": "71ff36ef338aeab02ad3959e2e5e08191570e1a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cli_apps_handler.go": {
+        "sha": "2bfa00d57ecf47897d733806b8b34926a730b815",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/client.go": {
+        "sha": "37b1eca80c5616fd041f37a2c0acf0653baa8703",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/client_batch_claim_test.go": {
+        "sha": "adb04684e9ad159fdeb47e12d04e6014b3ce636e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/client_http2_test.go": {
+        "sha": "6f8d360030712c3c5335a5ffd49d82943df3210e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/client_start_test.go": {
+        "sha": "061524c7b4b5e0c2acbd632403e448e77448b28a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/client_test.go": {
+        "sha": "755c9ae34ab911ce6b56cf7f6ba2069a71940d26",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/coauthor_enabled_test.go": {
+        "sha": "842deba06511b8a7ffd4223df447483f0b835bd5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codearts_models.go": {
+        "sha": "7e0116b1e5974c1e45665959862fcd0d670ed902",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codearts_models_test.go": {
+        "sha": "6100662cd3a489ab5935931017944b15ddff83d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codex_bundle_paths_test.go": {
+        "sha": "9b1b2bb53888bd93ad8991fca8d02f0b3e7b40f1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codex_compaction_annotation_test.go": {
+        "sha": "f62407281132c4803595fe79158951f57208ea0e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codex_mcp_login.go": {
+        "sha": "8ba90bcedaa9532377cd2dbcfb35077b47b88157",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codex_mcp_login_test.go": {
+        "sha": "6abed338e79521fde4298e50399ee1dfacdc3031",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/codex_mcp_login_windows_test.go": {
+        "sha": "8692ec7902cf7d834174a76e159933f3bfc688af",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/config.go": {
+        "sha": "9ac4bcbb4398f3c86a243e6bbf56482fe068be23",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/config_test.go": {
+        "sha": "968e626e4e39d791661e00897d88b4277f1b2b66",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/config_windows_test.go": {
+        "sha": "de8aee37974ce6cd60dc4b11de1c218c108ceb35",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/content_filter_test.go": {
+        "sha": "d010bd31077abad6a98724f4d5ac13e35d6780d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/context_exhausted_test.go": {
+        "sha": "7f143d78582400bd5e1009f1cb212391367c4c1d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/context_receipt.go": {
+        "sha": "6dc498673dd389953ec31fc247de7dcbb9166e8f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/context_receipt_test.go": {
+        "sha": "c0ea9f1454b0270048006564a53e2ade3e4c3085",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/copilot_resume_unix_test.go": {
+        "sha": "86c53dafb8110020db571be0a8539d7cc41477d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_background_watchdog_test.go": {
+        "sha": "e43932bae76e16401287235d50192bfce5025c29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_mcp_login.go": {
+        "sha": "0d29c0150e507890826c4505581865fa2e050ca8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_mcp_login_test.go": {
+        "sha": "88166f955e8b5628d003fbe43093c5caff68454c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_network_resume_test.go": {
+        "sha": "2eda7425857ea2baa617252920bbdd57f0a15ae2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_supplement_gate_test.go": {
+        "sha": "64c246e3e2a855a39db5e192fc385e1b79fabfca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_terminal_boundary_test.go": {
+        "sha": "ddd8aaf8e8e93a6692bca067905de9155eb65380",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/cursor_uncaptured_watchdog_test.go": {
+        "sha": "c348bf70679d7d9439c54ef369a857b292998d9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/daemon.go": {
+        "sha": "7ef7fd46398b55c4053742d53664d9539db7c62f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/daemon_legacy_fallback_test.go": {
+        "sha": "998278a99632bb132a3ee4e9555c9c8e85ed88fd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/daemon_museapp_test.go": {
+        "sha": "6bd0547e6e565d90800f2958b98d8dc2be651ae4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/daemon_test.go": {
+        "sha": "95c4490a5103a336e20b12bee024ab45262c80ef",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/disk_pressure.go": {
+        "sha": "69f1c5ef7944cd22dff90317fd60106b281a8599",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/disk_pressure_test.go": {
+        "sha": "0edde5ce47cdcbf14342b63c3ca47185c8e02c91",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskfree_unix.go": {
+        "sha": "caaa9e0e29913916810574fe3a962ea4d1c77118",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskfree_windows.go": {
+        "sha": "23507f08442e32bb40c5ecc5b390c4e76b98f83f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskusage.go": {
+        "sha": "875a495a0054b4e2210dacae3eb36bec4a4c0699",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskusage_stat_unix.go": {
+        "sha": "9fb3caf7d9d4d2e7d177fb330980f80aa6b94172",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskusage_stat_windows.go": {
+        "sha": "55041301ae045b2e78f2e7c9aa30dc1f8dfe3552",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/diskusage_test.go": {
+        "sha": "0769032d66f040eb4616c9b7f1f4d644c92eea62",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/droid_resume_unix_test.go": {
+        "sha": "3ca355acd52b9d739e8487a0369907e41c447b50",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/droid_test.go": {
+        "sha": "f7476f9862bd564e210c88080d04df83fc852dd5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_bundle_paths_test.go": {
+        "sha": "d5c2bfb3b1a574a2a2b5f7589e9dec56f41107e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_install_wait_test.go": {
+        "sha": "0162ae640ee44852d11b5852a595126b6c612bfb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_probe_diagnostics.go": {
+        "sha": "4999ddfc5384e3083e622970d8b5ed9a88a4f8d3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_profile.go": {
+        "sha": "5bf430ef3c7f9a826ce7289b2d65cf39b50604e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_profile_diagnostics_test.go": {
+        "sha": "c6cea08bb7999726b0c8f342c59241efe7eb4634",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_profile_test.go": {
+        "sha": "f9680dd853c3f87eb01a528c004760ecb68f225d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/dsh_startup_bootstrap_test.go": {
+        "sha": "8b13d9ccf60163078bf897a1920c712c9d7516e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/empty_output_completion_test.go": {
+        "sha": "cd036281ea23b864313c4f28c6294112f000ca4b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/env_root_guard_test.go": {
+        "sha": "513991417811f083f955bb3eff05d6aa6046e4f6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environment_commands.go": {
+        "sha": "b4094af4a59aec1b51b3e036378dcabd66771669",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environment_commands_unix_test.go": {
+        "sha": "37e0e8856f1a66b053003703aa4f7128a97e01f3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environment_prepare_failure_test.go": {
+        "sha": "2436c584b17aa69c71b5f9759ee4156d50c8ed3a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environment_worktree_unix_test.go": {
+        "sha": "a143bc9a9903d5a075ddefcf48ded395a1c7acfc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environments.go": {
+        "sha": "8a5572ef340d820959636424f7b633efdd9f84c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environments_test.go": {
+        "sha": "1b92c396bd03718bca86c199da2c49d168e5c39c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/environments_unix_test.go": {
+        "sha": "d6df77236721dc34d0238843e305d58dff17f735",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/ephemeral_skill_brief_test.go": {
+        "sha": "529ec69dd393bcf6026b02cf5dd613dc85cfcf61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/exec_fixture_test.go": {
+        "sha": "6af62b3a2cd2fe15990baac00dfe1c37eb6a7da5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/amp_test.go": {
+        "sha": "448fbbf541897087169c70f3fd48c7a9f74e0a1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/channel_type.go": {
+        "sha": "95288e4d63e15be8259ba204f49d4f9cb028329f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/channel_type_test.go": {
+        "sha": "d5f4c829a82b40701c0b1ce2c428c6c5a048ccb5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_bundled_marketplaces.go": {
+        "sha": "27b520489945edf1e9d12b804e86a14878f2c987",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_bundled_marketplaces_realcli_test.go": {
+        "sha": "3ad71da4b46d1ed8e89294e9f74d8e11828e8abd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_bundled_marketplaces_test.go": {
+        "sha": "174370a80694f5d1891673b149271ea8dafd0245",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_home.go": {
+        "sha": "5e35a5dddc74f0eaa3747306f2733998cf92f4f3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_home_link.go": {
+        "sha": "a57a3c17317b7e56f7394e7d727924088a8da6e2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_home_link_test.go": {
+        "sha": "69356249b0c4b9726338fbb9c59b1d6ad7abe1c2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_home_link_windows.go": {
+        "sha": "819efbc25e16c0696b55dafafaf2d464097f0f29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_home_sessions_test.go": {
+        "sha": "234afc6fdabea8e7952f0d7db8805ace26410324",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_hooks.go": {
+        "sha": "76769b087968b26467d085c0abbcbe743f1d1fcb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_hooks_test.go": {
+        "sha": "1ee37f42ee9e7e81f6f7ffd0c01dffc74918c4a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_mcp_auth.go": {
+        "sha": "7099b5bbdb0afffcea91451f3eda247616c47496",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_mcp_auth_test.go": {
+        "sha": "20d87c9b079fff1eb6f37ea8497300b753042d96",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_mcp_auth_windows_test.go": {
+        "sha": "85c104cff20c3e2f1c3c343d9e7d841ebae87313",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_memory.go": {
+        "sha": "76375509bce56b4d9006333ceb84fc1861beae45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_memory_test.go": {
+        "sha": "44dbc38cb1317ad3dc6d6458c38c2d3d9c8d8ac9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_multi_agent.go": {
+        "sha": "2b43f20cce1c7b805f75fc6d42d59e16929b1301",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_multi_agent_test.go": {
+        "sha": "a4f4a0b23503ea4a1ce563df9a15760e12bd5178",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_real_home_test.go": {
+        "sha": "c9119aa803929170f53e11516275b1e2ea08d245",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_sandbox.go": {
+        "sha": "c2c6bd8c166953e6b59a331656956f2a5e033253",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_session_writer_lock.go": {
+        "sha": "297baae0efd58f36fbd03b5c658a73b42bfaf67e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_session_writer_lock_test.go": {
+        "sha": "daaa3a4b0b1077075fe77f9d0224bbeb75d1f4e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_shell_env.go": {
+        "sha": "3cb92256a43214118d9af5de1a0377cff9c890b8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_shell_env_test.go": {
+        "sha": "ce06c7adf85fe1a75f1ed286cc0c209fb46af975",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_skill_strip.go": {
+        "sha": "8049854a7d3e4eb7dd8e550d6f21c0fa4207837f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_skill_strip_test.go": {
+        "sha": "2c654c0f4ef76e487b7f4727697cb412d51043a9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_user_skills.go": {
+        "sha": "e23e496b8312faf5511de56c3fe3311dcc29bbd0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_user_skills_test.go": {
+        "sha": "09b890dbd0021891dc36e780f023d83aba9f1a29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_user_skills_windows_test.go": {
+        "sha": "ac2eae70e5e1a0d6557c9dcbcbc821237e787bf7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/codex_windows_sandbox_integration_test.go": {
+        "sha": "a327eda7445831efba43ee5c67af98373c94af69",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/context.go": {
+        "sha": "e34f7f7fa240e6a54db3bdc33b3d90d3d1367c0f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/context_marker_test.go": {
+        "sha": "50ffdb9b842ab54d2b7a9541d03ec4540d8c5524",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/cursor_mcp.go": {
+        "sha": "a331417d1471e4645d423d6c57cfbd41d9bcdebd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/cursor_mcp_test.go": {
+        "sha": "2aaf375a99ef69ac0636154de7356103849c5da5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/cursor_mcp_windows_test.go": {
+        "sha": "986f6f7b4a550f1272a117184f57f85cacaf723a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/cursor_user_mcp_auth_test.go": {
+        "sha": "2d08c05ebec3195ab54975a2ec22d2f525fbbb9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/devin_test.go": {
+        "sha": "75f192bcc3fd2ce7d291620b170804525566a0cf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/droid_test.go": {
+        "sha": "7f4888a806ed32a6b0ff4f3f0ad0001f6e693e6d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/envlock_unix.go": {
+        "sha": "d044a0973ad8d8cfa586306edc4cc7e5d951bc1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/envlock_windows.go": {
+        "sha": "b085e27c3982116b19006d213b28ba8b99f9247c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/ephemeral_skill_brief_test.go": {
+        "sha": "59c08046e3e6edd6396bc8a5c0bf6d7cc294dea1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/exec_fixture_test.go": {
+        "sha": "293ddcdcf1d5abd676418357aeea7921acd38b38",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/execenv.go": {
+        "sha": "0c6b250f34f0d20bbcab68172ac92760263f3710",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/execenv_test.go": {
+        "sha": "bd41f9ff97a5e97d9941c283c68155d1d78ba875",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/git.go": {
+        "sha": "ca4a85ba3a8e7f5be4543586bd786db8581083e8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/gitroot_lock.go": {
+        "sha": "a48d30f04093b5312460d8d13a431a4cebfe4e5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/gitroot_lock_queue_test.go": {
+        "sha": "9c613168b93f4ceefb6220bec6aab682fabb5936",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/gitroot_lock_test.go": {
+        "sha": "2c5e0b0a356025d98f9ef6daa5efeb6668054237",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_acp_integration_test.go": {
+        "sha": "7d9f630a752edcd718516b9b944726961764363f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_gateway.go": {
+        "sha": "40ea6f210b22741b244643e5195ff7f029fa120b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_gateway_home_test.go": {
+        "sha": "93ac0ab07893092f445c5f14f256650b0bd8b08e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_home.go": {
+        "sha": "e6a7648da981642b592d34fa76656418571d6645",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_home_config_warn_test.go": {
+        "sha": "a233ffcd8e8ff656834f8ce67f9531d574f15a5d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_home_test.go": {
+        "sha": "dee535d0bad76ba9bd8e7e3b4cae20ceb995a3d9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_installs_test.go": {
+        "sha": "d2a9e054ba37623f24e72bf277ac69d8669566ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_memory.go": {
+        "sha": "104df3af7711ff234193dbf30ea2a6fd6c7ace09",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_memory_test.go": {
+        "sha": "6bfcc5ea6dc99b86a53316ff0add3e28daf9d441",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_sessions.go": {
+        "sha": "10e8c47d2e12e18e2c7309ec1b50f2543c948e9e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/hermes_sessions_test.go": {
+        "sha": "8e97c1a959e495cb3416e1e7a6cf25b61f56395f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation.go": {
+        "sha": "e1dedb0fd0fb1c1fb0d538e3f5d14f4d017b95db",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation_test.go": {
+        "sha": "5472afeb4787e17648d0e917bdf6cc40c0dda9f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation_unix.go": {
+        "sha": "fa87dc2bc3fd32c4524b79da1e906831a5c84dde",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation_unix_test.go": {
+        "sha": "f567064035a677258e61e32d57d69b9b21353e2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation_windows.go": {
+        "sha": "c95b24f50c6a1ef3061d5f586c58fb2d733b7b08",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/isolation_windows_test.go": {
+        "sha": "cf047dd0d263dc985f892cf1cbf1b1447f1df492",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/issue_state_instructions.go": {
+        "sha": "27d56d466cf84b22edbb5bb1abb2d9d2a29ca0ff",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/issue_state_instructions_test.go": {
+        "sha": "7cacc60c124ef1fd9b86a421f173200cfdac9e73",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree.go": {
+        "sha": "a6242bf1383b7474b507f5f0475a1cb393d0eb93",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_delivery_repair_test.go": {
+        "sha": "109fd248c99aee0686ed6da807d8043f5a980a87",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_detach_test.go": {
+        "sha": "ec6777956f8050cb6bc2cca5861770daa4bfab48",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_junction_windows_test.go": {
+        "sha": "f58517d77275a4d35ebe8692a9a66f6c48437dca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_leftovers_test.go": {
+        "sha": "8953e656cd7e9b9e8366a0aa7ffc0967d68eea87",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_materialize_test.go": {
+        "sha": "100fc09f5787ec8be73ff6d3ee4df26f5cb81c70",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_remove_windows_test.go": {
+        "sha": "a1bb18edb3ced78fd0004208dba3c00f2bdba823",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_retain.go": {
+        "sha": "a729878e81a3be9d9276df9a047b6da89867b61e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_retain_test.go": {
+        "sha": "13d367a7cb94dec2c117b555452f5c9813d06ed2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_runtime.go": {
+        "sha": "be69a0b9b43fc5b6ecfcd65a09b31ec51f6f92c0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_runtime_test.go": {
+        "sha": "0b768a00dcef2c3cfd1dc4ccac4050eb99396d0b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_submodules.go": {
+        "sha": "90c3c1f5c5a9626a5f01b464e4393f59155397c0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_submodules_test.go": {
+        "sha": "f339ca4f47683bb59be8f41c7a08950af8e6de8b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/local_worktree_test.go": {
+        "sha": "7945460456f059199064f9644e2b3834edf12750",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/managed_env_provenance_test.go": {
+        "sha": "d47f862e3b824f12eef0e66c96f790729c4a94c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/muse_test.go": {
+        "sha": "884861f0df9d4d7ae311e750fa1723edf3894a06",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/omp_mcp.go": {
+        "sha": "9a64cc4fd0e456b2ec2df408261df72f37bd8d30",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/omp_mcp_test.go": {
+        "sha": "593a0b006823c29e014a3d0a536ff11809ff2646",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_config.go": {
+        "sha": "24690daed60d355470ace1d74152bc130bf50a10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_config_cache.go": {
+        "sha": "8152df648729d22dabcaefb175e96eb4dcf1ce7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_config_cache_test.go": {
+        "sha": "62f506c2f64a4ecde0b88195660716ef6af9bc62",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_config_test.go": {
+        "sha": "722d95535ab16284f0d807b1bd51e1a4556ddc0c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_config_timeout_test.go": {
+        "sha": "66cd32d829d34dc2b0e23f238e6fba480c10522b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_mcp_real_integration_test.go": {
+        "sha": "89f2bf980c32fc34364136674032e2da69dcaae1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_process_tree_test.go": {
+        "sha": "5204de557855200cd5b6e03f478f7c100c94efdc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_real_integration_test.go": {
+        "sha": "976944d903251a49988976764eaecf1e2b3bceb2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_shim.go": {
+        "sha": "fd16fae44aa498a8a6131b93a5b2d4d889e00c34",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_shim_test.go": {
+        "sha": "9f9bd6323ef14326b5165826a3dae80e98f39274",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/openclaw_shim_windows_test.go": {
+        "sha": "def58e457c468cd4def0317ba00684e3c720d1b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/pi_mcp_real_integration_test.go": {
+        "sha": "14b74941f1888b74ff4b30f7488b2ad9cab3c1a7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/pi_mcp_test.go": {
+        "sha": "8f1a8caecb5e221eb63ed696cd1e4b3268d6f28c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/pi_skills_test.go": {
+        "sha": "9560857f6facaffc2e9531423ba00bfb5baf8fb7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/platform_skill_identity_test.go": {
+        "sha": "7309869649a1e51108ac92bd2333d43a6a5a3838",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/prepare_rollback_test.go": {
+        "sha": "42b214f54ec2aa7a0e027c476eee8108aa45815a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/prepared_skill_names_test.go": {
+        "sha": "9628354f2026477211262bf6f735a94051a0292d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/project_workbench_brief_test.go": {
+        "sha": "dbe7cc0f15893d714606b1a2d5176fb6cf07b22b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/quick_create_isolation_test.go": {
+        "sha": "e378592b9c40454f13d0709ae363259cc2261109",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/qwenpaw_workspace.go": {
+        "sha": "56ad63a94f2d990c271f9569cdba0519b7239641",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/qwenpaw_workspace_test.go": {
+        "sha": "5c8cc20dbcfdd485e96cb7cd3ac8f771d845465e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reasonix_permissions.go": {
+        "sha": "98623c483efb4c25fc1a2d0cb422be16011efb61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reasonix_permissions_test.go": {
+        "sha": "bbf2172fc59d03df742e8fa811b6717b137a4340",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reasonix_user_config.go": {
+        "sha": "085f391ac263a2675bea3386f78dbc7808f1fa98",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reasonix_user_config_test.go": {
+        "sha": "d710958eded117231a4fa6da22ad1b2e49fe1260",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/receipt.go": {
+        "sha": "7c8624ec21ec4b682385df65d7f73aab6fe686db",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/receipt_test.go": {
+        "sha": "ed769973dcc37111c68788dc282853b678ec708b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reclaimable.go": {
+        "sha": "3dfb434f1d517ced9f03a6873b96283bffdef3e1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reply_instructions.go": {
+        "sha": "4f690ceddf2a8a19ea6beb6aee194f798a59761a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reply_instructions_shell_test.go": {
+        "sha": "781a802d645a49bac8d658faa49e86cccafc3163",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reply_instructions_test.go": {
+        "sha": "06369522fe2c5813cac1396e88513678131724e5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/reserved_skill_path_test.go": {
+        "sha": "45fe44f3cdde25dd85992c28c77bf4c0e83e9994",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/root_identity.go": {
+        "sha": "69fabf5c8d457387927dd5edab889bc955944bf9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/root_identity_rename_other.go": {
+        "sha": "077909df94be6b3b4fa7210cb79cb57d2de67863",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/root_identity_rename_windows.go": {
+        "sha": "0f74a5a75b68c44e2fed1184fe3283d987000c0e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/root_identity_rename_windows_test.go": {
+        "sha": "b781f57d7650d81bd267e1a09ccf1eb119951fd7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/root_identity_test.go": {
+        "sha": "a06a3556c68da213098b3422a72e1b1cf8948973",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config.go": {
+        "sha": "1c214542546659e594093bf0d84f5cf49ade1278",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_channel_context_test.go": {
+        "sha": "cbfd124871bbd6722fe20576be241c63180d9583",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_cli_test.go": {
+        "sha": "fdc82c31da6fd051d2240ca40867f63b77d55b2d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_commands_test.go": {
+        "sha": "36c8ebfbdf9e06b5a129678a400799e6ef12ee8b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_delivery_test.go": {
+        "sha": "7675dc52678f9fbc16630309eb1f14974764e387",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_issue_status_legacy_test.go": {
+        "sha": "d553da5d392411299f50ae561f591f2c8e788076",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_issue_status_test.go": {
+        "sha": "6c9ac76fce34280aa31e38413ad1f4db7dbe1cb0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_kind.go": {
+        "sha": "379c4dd897a9a1e674600b61cd9b0341ef5f49de",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_kind_test.go": {
+        "sha": "de4826e1702a8ab172cf03730efc978df75faae8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_minimal.go": {
+        "sha": "fe945f5204da30f8d2570a8530b6336cfc2e7c54",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_minimal_test.go": {
+        "sha": "12a76b3a8088d2374f9ab27d38674bce9271af2e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_project_workflow_test.go": {
+        "sha": "fdfd83a478f0b52ef719d4f99383bd8f18bf5931",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_question.go": {
+        "sha": "4fcf732d6d029d1a8ad00895cbc95c8b9f085aa1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_question_test.go": {
+        "sha": "6b6252f4a47bbc2f4aa1bb633a5b2687f9dcf07e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_reply_actions.go": {
+        "sha": "8a4eea393631639445527c108615796c64206975",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_reply_actions_test.go": {
+        "sha": "45e6977f9db014b63fd8b96b81f2f7a6dd535e89",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_repo_ref_test.go": {
+        "sha": "f8b832290ebc8669677afbb7f35eb62f4307b4be",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_rules.go": {
+        "sha": "c709c8856710dd44715a54e5eaf71d4bebc3f448",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_rules_test.go": {
+        "sha": "f512f523c51b3954f5b768a77da3b1fd8014bda4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_sections.go": {
+        "sha": "85730cc825f601a04c93c36dc4b3c9de61e46f0c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_config_test.go": {
+        "sha": "61dcf1313d328585685cb45d4ee2d71891e0cb22",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_skill_policy.go": {
+        "sha": "7b539174efe6e7a8a8784e5251b48747888c6b47",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/runtime_skill_policy_test.go": {
+        "sha": "4a16fa313047f379dd58736def5ba659681acd1f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/sidecar_manifest.go": {
+        "sha": "57f1d1c237d03128ba4c48238bdced1ee6e7502d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/sidecar_manifest_test.go": {
+        "sha": "5d5b7d11e8cea1c9a17ecd9bcdd7b101e76365ee",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/skill_directories_test.go": {
+        "sha": "337f4c1573c304e0ce1c157d5eec74106b43f45b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/skill_frontmatter_test.go": {
+        "sha": "2d63069259c2e371d64ab30dcc2abfdb6fc80b06",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/skill_location_hint_test.go": {
+        "sha": "2bbd77ed57319660701c5ffd08c288473cd152a3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/skill_visibility.go": {
+        "sha": "c10f2beab4b24d4848f90298a530fae665d26dff",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/skill_visibility_test.go": {
+        "sha": "63b253e08ea3fb72e405c82d33664a325edfd238",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/task_temp.go": {
+        "sha": "75d1055aba6dca49a02da704b31c0e8843d93fe3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/task_temp_test.go": {
+        "sha": "6882346931b277c0413d0eb33d0d6164120393e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/task_temp_unix_test.go": {
+        "sha": "b01552152e02d1b30baad7e984817627cf3157d9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/task_temp_windows_test.go": {
+        "sha": "b40a29cc8db15c1d38136afce0122650266490ef",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/execenv/traecli_skills_test.go": {
+        "sha": "f2ccbc6ecc58c33799b1afdf7795ef2278f65ac9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/force_recheck_consume_test.go": {
+        "sha": "a81d69e4c1e43466ab0f06733e4fff0752e9f6b6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/force_recheck_rebase_test.go": {
+        "sha": "4235032e43b3ba9a3111ee870de3ee599c4b70c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/force_recheck_test.go": {
+        "sha": "cf139a8a8301908bde6950cb8ac141dbf737e67e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc.go": {
+        "sha": "e5461f6fc97ed2a5dfc92405c5fd70546cbe9a9d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_artifact_tracking_test.go": {
+        "sha": "02e62e90a622e565903a6a8a44c879d1f2c35305",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_chat_artifacts.go": {
+        "sha": "92cc37808d940424df060a69cd73aec633aeec64",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_claude_ownership_test.go": {
+        "sha": "5319ba3f065250363d723bf6f0defc10aeec4d6f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_claude_sessions.go": {
+        "sha": "3e21a158a9785447545ec72e692f449d7267c19d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_codex_home.go": {
+        "sha": "6e442f48b0da5205789de3d02d4d2daf7d3329c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_codex_home_test.go": {
+        "sha": "5115704e921dcca0d3be4dd49ab5c6953ebaba01",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_git_state.go": {
+        "sha": "a905b1f940ca4b35ddb62cb778087e8b13a0b9f6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_go_cache.go": {
+        "sha": "ea924bd4ffae064462f7c78f5fbc759c9dde105f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_go_cache_test.go": {
+        "sha": "7f7422d26729872d6e6aea35c0e5b7efb94c252e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_junction_windows_test.go": {
+        "sha": "103a80dd6ccbee05e14957b6aa88bfbb29fa42e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_managed_artifact_test.go": {
+        "sha": "ad1be39031567fbd5963793ea388f92248d5e39f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_nested_checkout_test.go": {
+        "sha": "6838770be31508894858452001d85bc8ec13339c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_nested_repo_state_test.go": {
+        "sha": "74e36d766e3c67cbb3c52d59591e72c9059cae5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_plugin_cache_test.go": {
+        "sha": "4ee7452ad7212763180a0b524fe8b01bd2814954",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_policy_test.go": {
+        "sha": "e77f9fd36a4240596104e81e61389f863470f32d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_quota.go": {
+        "sha": "423bf80639067a4637012174dc20a6b3dd4ee2fa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_quota_preservation_test.go": {
+        "sha": "0e79b406e84d55176edf25e58c3734bcab0ec285",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_removal_logging_test.go": {
+        "sha": "305c36ff1a2e8ad8e18f280da926de6c5a827b85",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_repo_evict_test.go": {
+        "sha": "9d70cabd6731c04e0c82e8c301482a48799989ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_test.go": {
+        "sha": "c24814ee33f69f95ac0104f9c154d09fc9df4624",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gc_trash.go": {
+        "sha": "8a3f9ba1658679f356756cc96807c1c43c211e1e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gh_pr_sync.go": {
+        "sha": "4fc2e486fe4657052004f86eafcb9dd88de33175",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gh_proxy.go": {
+        "sha": "c18cd2695be0e7d3f3a5c6a1a12f683a2164504b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/gh_proxy_test.go": {
+        "sha": "bb6f199df6566997ac3f6b53b1ca10f5581728e3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/git_ca.go": {
+        "sha": "00ceebacf63a066a78388f30145add1b7d56680e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/git_ca_test.go": {
+        "sha": "92fef95db12f4dcb91b5270df9eb16219c4b03bd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/github_star.go": {
+        "sha": "f82eb67c1a21651a38b47f4d082ebccd5cde57aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/github_star_other.go": {
+        "sha": "a2a63d4919d3fe44078a21ea1d9301465fdff602",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/github_star_test.go": {
+        "sha": "c9330fa23504cbfd4ca1c25dd1ec6e5a0bef3d42",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/github_star_windows.go": {
+        "sha": "d69e8a3243283266d879a49f1cfaee0944972a53",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/handoff_prompt_test.go": {
+        "sha": "e8586e4a40db518c29cf559314f9a41e28ec9398",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/handoff_startup_test.go": {
+        "sha": "25046f11af3d71650ab8eb8aa2ff7ec09a425e05",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health.go": {
+        "sha": "df32d0791f0ecb519572537dfabd2355e6d6afa8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health_git_identity_test.go": {
+        "sha": "a66833ccfb21df0894239c8d1c20a3d571414af4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health_listener_close_test.go": {
+        "sha": "a5be3cfbcab323979388a939d82cc57e25a2e76d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health_managed_clone_test.go": {
+        "sha": "29966da206ca1e9906635dd47a100b209008ab66",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health_sparse_test.go": {
+        "sha": "71caefb8d81e156ac921c9b576d96ccc1f26d34e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/health_test.go": {
+        "sha": "fe85c4abd37893148ad241b23a32653ef4e63342",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/heartbeat_batch_test.go": {
+        "sha": "db0b766768d9277897799c521c83b80f6f001a90",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/helpers.go": {
+        "sha": "a01ce7059e3862278e10d0b91af73e98be1abfc9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/helpers_test.go": {
+        "sha": "aad618f5bfd85508bdf4cac904b8e93ca03e5156",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/hermes_profile_login_unix_test.go": {
+        "sha": "739d9c1c65c600344cceefa01c0ae44e756c0108",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/hermes_provider_annotation_test.go": {
+        "sha": "d6f4f0767bc83f4cf33ecd3cb47b2ab999ab0a74",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/identity.go": {
+        "sha": "dd06c7a254de8772b29cb446dbff91cbf20d11df",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/identity_test.go": {
+        "sha": "c805a22684894a38902c3da3bf7829fa110d162c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/idle_watchdog_suspend_test.go": {
+        "sha": "49dab2eab9e1c785b6f22e476215a699fa52e325",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_cli_installer.go": {
+        "sha": "c0527fd23768e28f29984ed897a193c1ca6d43b2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_cli_installer_test.go": {
+        "sha": "48482a12fee449efc5e4775ab494ba20140f5f45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_cli_manifest.json": {
+        "sha": "fff22b88bdafd598fb029ad8c346c9fe2a42da90",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_proxy.go": {
+        "sha": "eedae0451749ab8a7ceaa41274b69f4f458b3e5e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_proxy_test.go": {
+        "sha": "b9663a8ef45cf7952e677bbd09652898aab96aad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_sidecar.go": {
+        "sha": "4df7fb9acaf0f24b6caa55a37d4c2ca5e2888629",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/lark_sidecar_test.go": {
+        "sha": "bfc8b5af2e875da27a2c3adc131547e9255a60d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/leader_workdir_reuse_test.go": {
+        "sha": "cb11f1fb57927f6c8f858f45eb43c4bd405db351",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/leftover_agents.go": {
+        "sha": "47e1547f6124c8537adf7da5714a8fe5698fdeb8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/leftover_agents_test.go": {
+        "sha": "6f58b7892056e5b34ba39cd522ddd899c3127d22",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_directory.go": {
+        "sha": "6e626dc4dccda7c70d77acfbc9ca161eb4bc536b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_directory_test.go": {
+        "sha": "0a71167b2c95e2c0b86a84d2ffc10c83a41f75aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skill_report_test.go": {
+        "sha": "60285f581a8f8e8ad7cfd742064cc1157a037115",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skills.go": {
+        "sha": "c8edf83e34b255b5ad4075ca3f8acb31c1d075a1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skills_devin_test.go": {
+        "sha": "db6f5a873d81d6175961951f60318e2d3204e207",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skills_omp.go": {
+        "sha": "54905564f92e2733ed01e45b5cab5a5e35890f89",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skills_omp_test.go": {
+        "sha": "5fc4bafada69b72949aef57e744a0678202f77e5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_skills_test.go": {
+        "sha": "b68ea713ef79dab001628190e9430b81b452f2d3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_worktree_reuse_path_test.go": {
+        "sha": "fbe7d5a430244f2c47713a141c2afdca7afb7dab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_worktree_reuse_path_windows_test.go": {
+        "sha": "26abf2e416c1d45a94b0b5d78dc97176f9b76e12",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/local_worktree_reuse_test.go": {
+        "sha": "15777e5c3197ff5d5a64b911134dbffab0741183",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/app.go": {
+        "sha": "aeb575b408920f6f404e496cbbe92c12966a3193",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/app_darwin.go": {
+        "sha": "dd4d904155e5135a9035dbf77842b112ffd43860",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/app_linux.go": {
+        "sha": "0367f0c2b5ce7fc6a0c480630eb88c02354d2dd3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/config.go": {
+        "sha": "236e526e08e4a09482526b982051dd07ded561f6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/config_test.go": {
+        "sha": "dc74e49dad9adc9add310715ff90089e7a49aaac",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/control.go": {
+        "sha": "a7df6f030fdf69dfb8d0e59b9a5ff8da65b490fc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/control_test.go": {
+        "sha": "7149de85ee79cf970fba2e7263d9dff26a47bc54",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect.go": {
+        "sha": "e6b6fa1cce40892655c9acada445ec91825aa8ff",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect_darwin.go": {
+        "sha": "139b68e8b6cd75dc1f83ca383ac2158e110fac94",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect_linux.go": {
+        "sha": "7775ec284494d0d173875bf3c7cbf23516e2bf2b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect_other.go": {
+        "sha": "6011e0e5a6e79931b306b0cceff35c9a92aca2a5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect_system_test.go": {
+        "sha": "2140b9f8583453df771ef6af14f5a9334817952e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/detect_test.go": {
+        "sha": "a01b94e4b16bd81d50aa7d19fe94ad0c6f1a1380",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/manager.go": {
+        "sha": "9492dffab7c528759c845234532f3db9eb5870f3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/manager_test.go": {
+        "sha": "c225162d7a7bf5f4138d26bc2ee2d9892c1d17c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/proc_unix.go": {
+        "sha": "4ca64bb24ecd6b8231e2bc4103367a6e22bf7be1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/proc_windows.go": {
+        "sha": "ccc78ffa47edfc953ef9b55a81e392e3b3dcf994",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/public_host.go": {
+        "sha": "16f58e3a0d0fd4bdf6aa22e9b5bb48fa44ffe20e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/localenv/public_host_test.go": {
+        "sha": "9b06d33af5ca221ba62e1bcfd22e4e9b8bfeefa7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/managed_mcp.go": {
+        "sha": "f6be0e6d38c797075ce6d896a3ac599c13de25e1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/managed_mcp_test.go": {
+        "sha": "b6b298da0df5b2c094894201e8c63a5822a9f124",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/managed_mcp_unix_test.go": {
+        "sha": "7749fa3776f667e7ec1410daa169f8c7bcdd6b6e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/managed_repo_token.go": {
+        "sha": "ab41dbcc5aa07a3a40b13746e0d5bd9539adb51e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/model_list_binary_test.go": {
+        "sha": "420986f87bf3de82ab0f640ec8e48e27094573ef",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/model_list_report_test.go": {
+        "sha": "ff0d46ee72932ad05ae9f2bcaa182cfce351c66b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/model_qualify_test.go": {
+        "sha": "6425b328d829efbb1169780b88a1d56c87849544",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/model_refresh_unix_test.go": {
+        "sha": "79071e6f3ce938922277555100a2055a4dfb77d1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/muse_test.go": {
+        "sha": "69d6457e298aa8512e6b2b909997be2eab8be0ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/openclaw_cli_timeout_test.go": {
+        "sha": "abae467b16ee00f47ebf5703f77787511bf15c33",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/openclaw_runtime_config.go": {
+        "sha": "69787565e0b5f1f4406384f260ff86e3008adc1f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/openclaw_runtime_config_test.go": {
+        "sha": "f891e26f8ba848c1fb6a08ab406b5990c3a4592f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/opencode_clock.go": {
+        "sha": "b31699d897777212489b9dc5525de39c221b6b7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/opencode_clock_unix_test.go": {
+        "sha": "3816cfadf110ede3f646c60d7f2f348693fb2f21",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/opencode_v2_mcp_wiring_test.go": {
+        "sha": "255aea9371089059e6922c9bb345c0d1abbc8b4f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/pending_work_hint_test.go": {
+        "sha": "204940bc0a603c7b1b999947d6464c04cb0e32fb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/persisted_path.go": {
+        "sha": "8bc26e91a6746118bb195595afc7c91e1d1f6c6a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/persisted_path_other.go": {
+        "sha": "fc10a038e16b154fd4ff570548d0b4ab09ce0943",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/persisted_path_test.go": {
+        "sha": "fe41dfc0c07dfd85fc3f4e4700329099d387da0e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/persisted_path_windows.go": {
+        "sha": "a6597650d2b3acd075d1e290cc1d35ab0402c21f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/persisted_path_windows_test.go": {
+        "sha": "412073086581b34928b24bc06999d7ded65152bf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/pi_busy_retry_unix_test.go": {
+        "sha": "38bb1b6cd794dade15d737c0c51cb7a543b46219",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/pi_cleanup_test.go": {
+        "sha": "36e6e4a8a6797f6b54900d72ce8988f58a69cbc3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/pi_cleanup_unix_test.go": {
+        "sha": "22cf2e22a5e836050f3efe3df766814725f23f35",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/pi_worktree_resume_test.go": {
+        "sha": "b0f02602c98e2d3f4061f0dc225ac8490b3ed3dc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/plugin_hook_mcp.go": {
+        "sha": "d3742c6d006eb44b66558dce19ed845391b0601c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/plugin_hook_mcp_test.go": {
+        "sha": "d8c3e1cdf30f359152fc198d9686c562c8f580f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/poisoned.go": {
+        "sha": "73f34d8a92e37c6da50e2089a8196c0b54785c1c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/poisoned_test.go": {
+        "sha": "13dc6e2dad6f53c56645d49ace13efedc4b46d91",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/preflight_issue_11037_test.go": {
+        "sha": "9a9633597061d18ac044821c8bebb239886cc4a8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/process_cleanup_watch.go": {
+        "sha": "e5d4df2ac12ab01c9fc2e2b226ef1a9d854450f3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/process_cleanup_watch_test.go": {
+        "sha": "e96c3360e072dedf32e29ea3a4c740997a92add0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/processtree/controller_unix.go": {
+        "sha": "47e20665d9ffa323b453ca350f782c59c82d9b87",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/processtree/controller_windows.go": {
+        "sha": "99af02b53c94e03b67d8b2a9fafe70a7819c322d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/processtree/run.go": {
+        "sha": "35be00762e1a1700cd13144021cffe8541c66a3b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/processtree/run_linux_test.go": {
+        "sha": "94c8532e8df1f10d701f935423282a5b6fc4c9c8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/processtree/run_unix_test.go": {
+        "sha": "e89e5c4cb63706f7f1e0eed9dd8560e5e355282e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/profile_path_executable_test.go": {
+        "sha": "8fccd416ff81daff1640fd0aa6d959430dc5df61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/project_chat_language_prompt_test.go": {
+        "sha": "41d192f8ab42d4ff5ddab11a4a76f3916c0f1a8d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt.go": {
+        "sha": "8c31c58afe4a56b3c0d0588ac24f004c38afbe12",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_doc.go": {
+        "sha": "55a84d4d711498f8fe22670f0788f957d0621283",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_doc_test.go": {
+        "sha": "17181f98c68d2e3493ae68b5a29eaf952a05c09e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_edited_trigger_test.go": {
+        "sha": "32244a281e48a68f34f71d892c0328abc03f325e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_first_turn_test.go": {
+        "sha": "d11b466ef77c738396ed6b86eec5b1c2692706d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_minimal.go": {
+        "sha": "faaadb6ca7760cb11378678a6c4f926b33c335e1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_minimal_test.go": {
+        "sha": "45e0b16dc57d68ff2e1f74616c7ad063d70b08d7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_source_test.go": {
+        "sha": "8d530dd4ddddb7299ea9af20f77a202f577bd7e5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_test.go": {
+        "sha": "e8c75a397e1d1da9b3d9fec69674c712e0d1b2f6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/prompt_trigger_header_test.go": {
+        "sha": "ad870439f6ecbdabd2996b2e9a022b2686dffc46",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/qoder_worktree_resume_test.go": {
+        "sha": "f8e9ae2e139ad5b0383e7c355e20c2a17a1bdeb2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/queued_update.go": {
+        "sha": "dcbfb7c7b231006b999ef5e5a193b0265de5fd42",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/queued_update_test.go": {
+        "sha": "7e82f9d5169c13b034f1691fcc1a3d72c1e469fc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/quick_create_draft.go": {
+        "sha": "5511f60bd3513c6da86d07670cda47c2ee7276df",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/quick_create_picker_test.go": {
+        "sha": "d784648375a6cba7b7607b8eb5b2f110d4825e19",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/rate_limits.go": {
+        "sha": "e007e4f9a808eee9bf4cc7d67a0777e1090f827f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/rate_limits_test.go": {
+        "sha": "092ffc465661764fd2928a8c96d981d7bb7cf3d8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/reconcile.go": {
+        "sha": "0f2e7fe46fac61c6450097397bc4e6ef4369ace5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/reconcile_test.go": {
+        "sha": "e1c77647ae11453e8e9ca04395994bacca06b79c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/remote_mcp_broker.go": {
+        "sha": "0edfeb9213eb380338a42f4f2ca185e354df1dd3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/remote_mcp_broker_test.go": {
+        "sha": "40025f89e7dc7fab4095bc13515920ca59ad3a6f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/remote_mcp_startup_test.go": {
+        "sha": "dfcc02c4758e9928926de5fd524c6b213bfd93dc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/reply_post_guard_test.go": {
+        "sha": "dc97fdea667c5a914a41f8b91a219adbaa2ce7da",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repo_checkout_url_test.go": {
+        "sha": "6330bc939a9408ad1e90729b745120fb0fd2796e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/ca.go": {
+        "sha": "e4db6e99e3a1aed3a9fff22107d6989e22e4f666",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/ca_test.go": {
+        "sha": "913d73b48e2f29efc49ca7c1c2868aab40642b57",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache.go": {
+        "sha": "dca132843487ffc115539d3e650c7070ee020b59",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache_linux_test.go": {
+        "sha": "fa95335d49a63e2eb865670deb6a02312816f035",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache_migration_test.go": {
+        "sha": "43eb37d1618e2a2614655f6c18db8a9fb30245e2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache_paths_test.go": {
+        "sha": "b14f6601457ee3a6dcfd4254737e60bf0f5e0d12",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache_test.go": {
+        "sha": "2ccf58d9a197a60ddcddbb2222b228dc52b94012",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cache_windows_test.go": {
+        "sha": "5316b7a1ae3b04e6de554af917e4f8222ea6054e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/cold_clone_test.go": {
+        "sha": "3e215cd6c53651139f1274849d78cf4d309ca24c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/existing_checkout_test.go": {
+        "sha": "937e4f812fcaca1a9fda683b2c98bd1fb4bd4e47",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/identity.go": {
+        "sha": "d7dbe0304fdd901a634abd3305d43168309f6f43",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/identity_test.go": {
+        "sha": "d64d81012f184008704ba05d7b4ec8c2f8361875",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/partial_clone_test.go": {
+        "sha": "912d850d3a3ea72e4673515850c3a0269e9731d7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/refresh_skip_test.go": {
+        "sha": "60789fb84c82adf63fe18feba96a956719b88e45",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/remoteauth.go": {
+        "sha": "0ed8ec46cb966f3a720b10bcf738f7b7302702f0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/remoteauth_test.go": {
+        "sha": "789c8d124042209b507fa2f9b6865b441080c1ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/sparse.go": {
+        "sha": "e0c9c610a4c8abcbbe02477655ebeb04a395d31b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/repocache/sparse_checkout_test.go": {
+        "sha": "9a345eba5057fab79b8f4eb04d1632485d464412",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/restart.go": {
+        "sha": "b4c544224cb8b80fc12783221b3f7110aacd14c5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/restart_test.go": {
+        "sha": "ed12dd15a4d119260ea9354c6c8c961eb7fc4db5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/resume_fallback_test.go": {
+        "sha": "c4d361e5fc03fe2e871c50022010f9da843433d8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_brief_mode.go": {
+        "sha": "9c04a87e26423defa507b01cb0f1086ce4a18162",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_brief_mode_test.go": {
+        "sha": "011b026218bc05aa5add9483695200b1fe5b7bd5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_gone_test.go": {
+        "sha": "4c221c45fa88934ef7a74c00cb2d291613144d67",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_isolation_test.go": {
+        "sha": "e7ba5ad89d26351d80f59f1c5f8a5893faa3c82e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_launch_windows_test.go": {
+        "sha": "6a2d27a8a013ece8c572c439bdf05abf377465d8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_mcp.go": {
+        "sha": "8018f045caf09993935f0374bceaf95eb6a352c3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_mcp_test.go": {
+        "sha": "5539a1bab544cf59f94a87ad2c37dd5b45ae83e6",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_mcp_workspace_test.go": {
+        "sha": "52bc73663926baa51432cf769aad62d39db2ce77",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_not_executable_test.go": {
+        "sha": "f1891f62e0f6e141ab5dbb6a10b388bbad0c2ced",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_probe_batch_test.go": {
+        "sha": "692fdbe17a2ff3053ecfdc44f77fb31272e08810",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_probe_concurrency_test.go": {
+        "sha": "9f3aa365547fccad1194f8d7bdd63081117f0fd3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_profile_drift_test.go": {
+        "sha": "37031ce51b860cc516f85a36a3613f837c974f56",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/runtime_profile_test.go": {
+        "sha": "19dfa26cf71eac6ba26daf6d8f87a5941ee37edd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/self_reload_test.go": {
+        "sha": "00e5d440ad5da5f60c5901150cde6098ab9025e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/server_update_test.go": {
+        "sha": "c230cd92661264b3dd6d06d82dab8dddd1eba313",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/session_context_ledger.go": {
+        "sha": "aedff5b5662404176c76ad50976c94cd0c7343a0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/session_context_ledger_test.go": {
+        "sha": "252795cfb341c5639e278dc75ab99f0d82de006b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/session_mcp_proxy.go": {
+        "sha": "99f3e7fa88e71aecba49772f1f146ebfa300c036",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/session_mcp_proxy_test.go": {
+        "sha": "d8010a4f07c997022d3ebfb4cb36925934c3f25c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/shutdown.go": {
+        "sha": "c43ca9025987b9a2e93a74a68c76dc77c05a6508",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/shutdown_lock_wait_test.go": {
+        "sha": "6ce5bd3996182f1f32fb226154277cd990c0cd02",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/shutdown_provider_unix_test.go": {
+        "sha": "ee776fbd803b967dbfec46bf6b8cb7095b6771e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/shutdown_retry_test.go": {
+        "sha": "5b7bfa602beb3bada743f37bae6eeb151411fb10",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/shutdown_test.go": {
+        "sha": "04435108038dd19d6bd906d0ebeeaa65de96d8cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/skill_bundle_resolve_test.go": {
+        "sha": "9e2b1604ec43e83c366a8de0601b429059b0e484",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/skill_cache.go": {
+        "sha": "b9da2ce125a434293107e1d489c64f3cbba68456",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/skill_cache_test.go": {
+        "sha": "de934b3642e5082897a3a8165646681451f84b7a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/skill_invocation_names_test.go": {
+        "sha": "4cbb28ca85e4cf81d6acb03388a4cb2ff68905b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/skills_for_env_test.go": {
+        "sha": "248f00802cb85957d8288ab4e9d626181353c859",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/slash_skill.go": {
+        "sha": "03e309ceeac2fbd843946e381dd4b952cc8cf814",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/slash_skill_test.go": {
+        "sha": "0d4cfa829d9054f97a5a733926eb8eeb17895382",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/start_progress_test.go": {
+        "sha": "7e90aa67bac27a315a39bd34b4ee379ce564289d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/startup_no_usable_agent_test.go": {
+        "sha": "7d6c0c78695f6a0a64c6e6bd44a80c0a58d97281",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/storage_api.go": {
+        "sha": "6afe7a7a0c4bf49691ef3b74857885fa45dea3ae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/storage_git_preservation_test.go": {
+        "sha": "add78e7ed73fa8089db6d47b1a52f9d49779ddc4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/storage_p1_test.go": {
+        "sha": "0826b523ded424d7f3a3644ef8560219df89fc95",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/supplement_hooks_worktree_test.go": {
+        "sha": "d9396f2f14df951ebafccbcba1e44c2864cf4663",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_check.go": {
+        "sha": "093154fca8b7d4e5d9fad790be54878b2d111f4c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_check_test.go": {
+        "sha": "7977247aaba7571e66bb095357cf9c2c104e5cbc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_cli.go": {
+        "sha": "4ea0844b6c3ac52d35bef7fe5a396afe2cbb6b37",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_cli_test.go": {
+        "sha": "54e2e34b628ed074e8f9ea6dbff8fcd6c7190eed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_identity_test.go": {
+        "sha": "65a7d46f774402125829280455faed3de92df706",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_log_correlation_test.go": {
+        "sha": "bf2d02e26e0bb8a367e122fc9e0d1ed79ed5f1f4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_message_call_id_test.go": {
+        "sha": "4b3780b485a37a4c9f79026f0fb946ddb2fca3a5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_message_flush_test.go": {
+        "sha": "d30ab60d4c15894e78e69727106fea0676f3b88e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_output_observer.go": {
+        "sha": "3050b72e945a5ebb865db6ff94a9ac21497698dd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_output_observer_test.go": {
+        "sha": "03de3b1edac5906636d849688de61a363b3a5d25",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_phase_timing.go": {
+        "sha": "d776c8b2b0a82c1176c4d3b39531c8a98725d410",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_phase_timing_test.go": {
+        "sha": "b68a28f8c049abb58e45f7116254fb76f5db5ede",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_slot.go": {
+        "sha": "0453743f0019e1141447eeb5602a4bf641302bdd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_slot_test.go": {
+        "sha": "aa5aa0587f7bfd9227e0931349d43ed28cd1ba47",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_slot_wait_test.go": {
+        "sha": "1e5e41538d1cbd410f109b3d7441640f883bba00",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_supplement.go": {
+        "sha": "98ced46d957da66a14c1ef25fcd62d5ea23f679c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_supplement_test.go": {
+        "sha": "aee0d4cd91ef820a346b8adab6901c5ce6d9fb66",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_temp_gc_test.go": {
+        "sha": "6009f4f7a341a90dc887d4d42c1ee95fce953e5a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_temp_git_bash_windows_test.go": {
+        "sha": "545fb865f7563331ebb9be135634fa140834c0ed",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_temp_short_name_other_test.go": {
+        "sha": "d124f6d5e561f9a0a53219c5eef6cd8c81717978",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_temp_short_name_windows_test.go": {
+        "sha": "ed35f5963d57d7401505fe7d188019a5459f76e0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_terminal.go": {
+        "sha": "14eee397f0557e757a3f3763e67834e909cae79f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_terminal_test.go": {
+        "sha": "856800477c69bb866c2ce7608209fb69739deba0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/task_usage_test.go": {
+        "sha": "c7b771c03cd23dc9e68f4e8324d7562bd355788f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/terminal_report_queue.go": {
+        "sha": "5a2304735b79dab1f7b2de76f7343c827be4c2b2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/terminal_report_queue_sync_unix.go": {
+        "sha": "56f1cf42d50c56f4e4745449ae136a613d2e0436",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/terminal_report_queue_sync_windows.go": {
+        "sha": "ed527164441fbcc8fead903463d84b15911b9103",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/terminal_report_queue_test.go": {
+        "sha": "611230e14ea6fa4553c3f16f6f73de5480224eb8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/testmain_test.go": {
+        "sha": "f3b18d1c77c03a9a7afb43e89ad7edc944217607",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/thinking_level_warning_test.go": {
+        "sha": "e6b0ff63d4b699598fa22a9fcc29b828e45537a5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/thread_name.go": {
+        "sha": "82e3f0a0696e7c205c14a75a9801958c54a45c35",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/thread_name_test.go": {
+        "sha": "74fd72ed060b258032cbcb7708756f9de4d22c61",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/token_renewal_test.go": {
+        "sha": "e31c74454626b81a11120c09ea3594ab78cfca9c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/tool_output_preview.go": {
+        "sha": "687774c470c91346e78dbc8cf2b69d13d3538ca4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/tool_output_preview_test.go": {
+        "sha": "d1351cfe816abcc84b431af9102d824e1c0dcc47",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/traecli_context.go": {
+        "sha": "dcdd2493ef8f5a3426b027cd8ec8a351e4039187",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/traecli_context_test.go": {
+        "sha": "ab5630e8d078c5577c3e4406f2195c7459722378",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/traecli_hook_test.go": {
+        "sha": "a6320fd3c92810416f300cdb5327f0cd8c2c4c5f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/types.go": {
+        "sha": "6af2c710dc51dccd6da0161ae3ea343415fc416e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/update_report_test.go": {
+        "sha": "2ca3e285991d79bd8ad8cdf973ddf0643fb45d67",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/usage_flush_test.go": {
+        "sha": "95b0e4ea05bc03e8c2faea83b1a87ca1fb0c898f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wakeup.go": {
+        "sha": "5b241ccd84f92ec93e97785ab4cff208cc40e3d7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wakeup_prompt_test.go": {
+        "sha": "bb6bb2b9bedb5afe96f6c3f34bcf257a0e8029fe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wakeup_proxy_test.go": {
+        "sha": "6ff111c2b7b4992f1ebe5dbc5033f9385168df77",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wakeup_test.go": {
+        "sha": "f235b2eb6aecb9f7572f777019d18a52b3df7b00",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/warm_pool_test.go": {
+        "sha": "be2888c5ac3b3a7300bdfe3780b0261ffab505f2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workdir_junction_windows_test.go": {
+        "sha": "9dfe0605d8c661b6bc8ca38fad52e72bc0bb80d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workdir_race_test.go": {
+        "sha": "e374cc894e57c45ebd5be5652527b8fb1a012abb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workflow_prompt_test.go": {
+        "sha": "61c5c6040894b4f00993e462677ce6d4550c2c1b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workspace_reconcile_version_test.go": {
+        "sha": "2f3a20b993ca01bd62cab1a47ed345bc8d81656b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workspace_repo_allowlist_test.go": {
+        "sha": "07c47c5aaa86651ae50cd0ecaa02426f68483d4b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workspace_sync_interval_test.go": {
+        "sha": "edbeb61dad7201844885dfc066ed2627b1977c0f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/workspaces_root_marker_test.go": {
+        "sha": "3927960a75bdf7daaf2abb1a0baf4d8e08374788",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_delivery_repair_supplement_test.go": {
+        "sha": "5c2d23d5d41f167e4a1111ba99f894276fc18fb4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_delivery_repair_test.go": {
+        "sha": "d7c86bd50c4bd8035a94293d7d37167731787d51",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_finalize_failure_reason_test.go": {
+        "sha": "6cf46c7b3345902dc326f696fcbea10873fbb21c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_runtime_files_test.go": {
+        "sha": "790d3de44da28769cd0278750e649613fe001c9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_snapshot_wait_test.go": {
+        "sha": "7b1b6e2275691a5d36b43479cc69e79854a92b3d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktree_transcript_test.go": {
+        "sha": "b7f773689776e60ced95dbab2c5eb5e1793e2621",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/clone_darwin.go": {
+        "sha": "dc7ec0ca08e1289accb33926398f9c6f0bf4b564",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/clone_linux.go": {
+        "sha": "3c9b1b92a5cd6f830be7d2a6687e585863e2db7c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/clone_linux_test.go": {
+        "sha": "b838cfd2aab82374f8b3e65c189e0514ae4de21f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/clone_other.go": {
+        "sha": "2d41819e5c55bb9218adedf70784f28b80c60d6b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/config.go": {
+        "sha": "a1cfe1e7a1010aae08cb1753573f0a592ea76538",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/donor.go": {
+        "sha": "2cedd62c44962cc722f1457e9fbb55236e9ddd31",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/link_unix.go": {
+        "sha": "3c88209da940c260d3c161d778dde489ec43d900",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/link_windows.go": {
+        "sha": "8428dc5e89fe3bb7680595f2fe9e0f24b2867424",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/materialize.go": {
+        "sha": "7fcca200434e163c7f7d85b37caf4884255320fc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/materialize_cancel_test.go": {
+        "sha": "8d81be4249f069026dc3cf3a0da3eaa919165df3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/worktreemat/worktreemat_test.go": {
+        "sha": "60bf9b666d40762bf0ce08696df6473ba5df7f29",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wsrpc.go": {
+        "sha": "6a5eab094058a07865c22eb8c0a06e7f6b807a21",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "server/internal/daemon/wsrpc_test.go": {
+        "sha": "b8abfda00bce5907ad8b8d71ec79f0bc45afa9e1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    "files": {
+      "apps/desktop/package.json": {
+        "sha256": "281fe61021673833216031b55e790b7eb491daafcb9f21a8443ecde6eecbdb03",
+        "present": true
+      },
+      "package.json": {
+        "sha256": "f734a4c90bfefc89f8c30d6280584db53e0f7c84931e68eb16020703f5ad9432",
+        "present": true
+      },
+      "apps/desktop/src/main/updater.ts": {
+        "sha256": "d4921d3c2f0d859e2ccd45df37bfaa6a3b5a3e09843001aab91bcb27ec2513c8",
+        "present": true
+      },
+      "apps/desktop/src/main/daemon-manager.ts": {
+        "sha256": "0138e91fc08a4ee05a302f1d92f863fb280aa4429baa36e9fc82e9fb1e5be968",
+        "present": true
+      },
+      "apps/desktop/src/main/daemon-spawn-env.ts": {
+        "sha256": "cbb079f553543841d52eb4bb13d9aae583d8b15382b239ea1df004f2bb7e2af0",
+        "present": true
+      },
+      "apps/desktop/src/main/daemon-profile.ts": {
+        "sha256": "e9cae481bf3a331f0083f219b4d7a83fcc2c368e16174156adb3099beb25687d",
+        "present": true
+      },
+      "apps/desktop/src/main/version-decision.ts": {
+        "sha256": "d5912f43f56ef47f7105d7691e424983cb59d2ff23efd5491fdbc0d641182869",
+        "present": true
+      },
+      "apps/desktop/src/main/update-install-gate.ts": {
+        "sha256": "1e0fdfa1da7c17b2f080e354f47d7803c8d19181add812059404babf9f5c9b7f",
+        "present": true
+      },
+      "apps/desktop/src/main/main-app.ts": {
+        "sha256": "8082effe1f5ea1270eae866cf1704af174131ca29cb2827d0d4da3c0ba9f1b4f",
+        "present": true
+      },
+      "server/internal/cli/config.go": {
+        "sha256": "0a238c207682eb4bd3009c2f1f998aed84ecf53a2688e5b9902c629860010369",
+        "present": true
+      },
+      "server/internal/daemon/config.go": {
+        "sha256": "606a041316fba70b2e8f9eb732ca14a0d65ef619fa9053d36e21b973052c35a9",
+        "present": true
+      },
+      "server/internal/daemon/health.go": {
+        "sha256": "c19ed0ec9929ffd0acfa1c15f1d4748713108584256ec7a92160cd6a7bb6298a",
+        "present": true
+      },
+      "server/internal/daemon/daemon.go": {
+        "sha256": "d51e413f4b54562675979aee3761e9c9b1f95d84b25cb96de2755f9e23edd1da",
+        "present": true
+      },
+      "server/internal/daemon/auto_update.go": {
+        "sha256": "5df0d64fe62c979cb6386074b6f108dffa4e45d78b3637a3cfd9cab2266f2b33",
+        "present": true
+      },
+      "server/cmd/multica/cmd_config.go": {
+        "sha256": "44a8163630e92a1b47f3161638e57442774c28548640eaa621c5a5f21e9474f8",
+        "present": true
+      },
+      "server/cmd/multica/cmd_daemon.go": {
+        "sha256": "906ff59f807548219ee0d21837064a47593bd10b9192248224cedb17395daddb",
+        "present": true
+      },
+      "server/cmd/multica/cmd_daemon_autostart.go": {
+        "sha256": "bbe1b81cea611ef45dc231dd4a1989ee35993d232e7528226d06f63cd66d8f1b",
+        "present": true
+      },
+      "server/cmd/multica/cmd_daemon_autostart_darwin.go": {
+        "sha256": "46e9a23150ced20ac1821c9c648adf3091410f92e597eb8e775bce07fedaac01",
+        "present": true
+      }
+    }
+  },
+  "review_note": "Pinned source comparison anchor for the 0.19.x audit. Directory entries detect added/removed files; they are not a claim that all upstream behavior is safe. Does not authorize production stopping."
+}
