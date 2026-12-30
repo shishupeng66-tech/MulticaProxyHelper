@@ -64,6 +64,8 @@ python3 -B Scripts/Compatibility/run_regression.py --output build/compatibility-
 
 工作流必须位于默认分支才能按日运行，权限只有 `contents: read`；第三方 Actions 固定完整提交。没有自动安装、仓库回写、Release 发布、兼容清单放宽或停止进程权限。
 
+同一分支再次触发时会取消过时的云端检查，防止排队中的 macOS 资源阻塞下一次每日检测。这只影响一次性云端测试，不涉及员工电脑或业务任务。
+
 GitHub 的定时运行可能延迟；公开仓库连续 60 天无仓库活动时，GitHub 可能自动禁用定时工作流。不要把旧绿色报告当成持续有效的监测。若 Actions 页显示 Disabled，使用 **Enable workflow** 后 **Run workflow** 重新检查。此项目不通过自动写入无意义提交规避平台规则，也不为此增加员工电脑服务。[GitHub 官方定时触发说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
 
 API 契约参考：[官方 Release API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)、[Git 树 API](https://docs.github.com/en/rest/git/trees)。实际兼容结论以固定官方源码、隔离结果和必要的专用环境验收共同决定。

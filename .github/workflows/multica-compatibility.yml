@@ -35,7 +35,9 @@ permissions:
 
 concurrency:
   group: mph-compatibility-${{ github.ref }}
-  cancel-in-progress: false
+  # Only superseded cloud checks are cancelled. A queued macOS fixture runner
+  # must never block tomorrow's fresh source check. No user task is involved.
+  cancel-in-progress: true
 
 jobs:
   source-audit:
